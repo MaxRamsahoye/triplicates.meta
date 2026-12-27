@@ -44,6 +44,8 @@
     for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part];
   };
 
+  const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
   let current = -1;
   const show = i => {
     if (i === current) return;
@@ -56,6 +58,8 @@
       });
     });
     links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const menu = document.getElementById('all'), item = links[i];   // (kept in view where the menu scrolls)
+    menu.scrollTo({ left: item.offsetLeft - (menu.clientWidth - item.offsetWidth) / 2, behavior: motion() });
     document.title = TRIPLICATES[i].map(p => p.term).join(', ') + ' | Triplicates';
   };
 
@@ -63,15 +67,11 @@
     const i = slugs.indexOf(location.hash.slice(1));
     show(i < 0 ? START : i);
   };
-  // Choosing a triplicate keeps the reader's place, unless most of the drawings are out of view.
+  // A reader well down the cards (as on a phone) is taken back to the first of the new ones.
   addEventListener('hashchange', () => {
     route();
-    const top = document.getElementById('triplicate');
-    const { bottom, height } = top.getBoundingClientRect();
-    if (bottom < Math.min(height, innerHeight) * 2 / 3) {
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      top.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-    }
+    const cards = document.getElementById('triplicate'), { top, height } = cards.getBoundingClientRect();
+    if (top < -height / 4) cards.scrollIntoView({ behavior: motion() });
   });
   addEventListener('keydown', e => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
