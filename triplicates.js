@@ -48,7 +48,7 @@ const TRIPLICATES = [
   ],
   [
     { term: "Emergence", meaning: "The whole rises from its parts." },
-    { term: "Emanence", meaning: "The parts flow from the whole." },
-    { term: "Recursive", meaning: "Whole and parts keep making each other." }
+    { term: "Emanation", meaning: "The parts flow from the whole." },
+    { term: "Recursion", meaning: "Whole and parts keep making each other." }
   ]
 ];
