@@ -1,0 +1,83 @@
+{
+  const SVG = 'http://www.w3.org/2000/svg';
+  const START = 6; // Simple, Complicated, Complex
+  const figures = drawFigures();
+  const slug = t => t.map(p => p.term.toLowerCase()).join('-');
+  const slugs = TRIPLICATES.map(slug);
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  // Three panels, whose 99 circles are kept and moved, never redrawn.
+  const panels = [0, 1, 2].map(() => {
+    const panel = make('article');
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('aria-hidden', 'true');
+    const dots = Array.from({ length: 99 }, () => {
+      const c = document.createElementNS(SVG, 'circle');
+      c.setAttribute('r', '1.15');
+      svg.append(c);
+      return c;
+    });
+    const term = make('h2'), meaning = make('p');
+    const words = make('div');
+    words.append(term, meaning);
+    panel.append(svg, words);
+    document.getElementById('triplicate').append(panel);
+    return { dots, term, meaning };
+  });
+
+  const links = TRIPLICATES.map((t, i) => {
+    const a = make('a');
+    a.href = '#' + slugs[i];
+    t.forEach(p => a.append(make('span', '', p.term)));
+    document.getElementById('all').append(a);
+    return a;
+  });
+
+  let current = -1;
+  const show = i => {
+    if (i === current) return;
+    current = i;
+    panels.forEach((panel, k) => {
+      const { term, meaning } = TRIPLICATES[i][k];
+      panel.term.textContent = term;
+      panel.meaning.textContent = meaning;
+      figures[i][k].forEach(([x, y, marked], n) => {
+        panel.dots[n].style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+        panel.dots[n].classList.toggle('marked', !!marked);
+      });
+    });
+    links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    document.title = TRIPLICATES[i].map(p => p.term).join(', ') + ' | Triplicates';
+  };
+
+  const route = () => {
+    const i = slugs.indexOf(location.hash.slice(1));
+    show(i < 0 ? START : i);
+  };
+  // Choosing a triplicate keeps the reader's place, unless most of the drawings are out of view.
+  addEventListener('hashchange', () => {
+    route();
+    const top = document.getElementById('triplicate');
+    const { bottom, height } = top.getBoundingClientRect();
+    if (bottom < Math.min(height, innerHeight) * 2 / 3) {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      top.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+    }
+  });
+  addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const n = TRIPLICATES.length, i = (current + step + n) % n;
+    if (links.includes(document.activeElement)) links[i].focus({ preventScroll: true });
+    location.hash = slugs[i];
+    show(i); // at once, so that quick presses each count
+  });
+  route();
+}
