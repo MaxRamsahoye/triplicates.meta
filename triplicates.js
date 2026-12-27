@@ -20,7 +20,7 @@ const TRIPLICATES = [
   ],
   [
     { term: "Infrastructure", meaning: "The technological stack: what is physically possible." },
-    { term: "Macrostructure", meaning: "The developmental process: how structures evolve together through time." },
+    { term: "Structure", meaning: "The political economy: how resources and decisions are organised." },
     { term: "Superstructure", meaning: "The cultural psychology: what people value, believe and consider normal." }
   ],
   [
