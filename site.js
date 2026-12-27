@@ -23,12 +23,13 @@
       svg.append(c);
       return c;
     });
-    const term = make('h2'), meaning = make('p');
+    const term = make('h2'), subtitle = make('p', 'subtitle'), text = make('p');
+    term.setAttribute('aria-live', 'polite');
     const words = make('div');
-    words.append(term, meaning);
+    words.append(term, subtitle, text);
     panel.append(svg, words);
     document.getElementById('triplicate').append(panel);
-    return { dots, term, meaning };
+    return { dots, words, term, subtitle, text };
   });
 
   const links = TRIPLICATES.map((t, i) => {
@@ -39,14 +40,16 @@
     return a;
   });
 
+  const write = (panel, entry) => {
+    for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part];
+  };
+
   let current = -1;
   const show = i => {
     if (i === current) return;
     current = i;
     panels.forEach((panel, k) => {
-      const { term, meaning } = TRIPLICATES[i][k];
-      panel.term.textContent = term;
-      panel.meaning.textContent = meaning;
+      write(panel, TRIPLICATES[i][k]);
       figures[i][k].forEach(([x, y, marked], n) => {
         panel.dots[n].style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
         panel.dots[n].classList.toggle('marked', !!marked);
@@ -80,4 +83,24 @@
     show(i); // at once, so that quick presses each count
   });
   route();
+
+  // Side by side, the cards keep the height of the longest entry, so that the list below stays put.
+  let width = 0;
+  const level = () => {
+    width = innerWidth;
+    panels.forEach(p => { p.words.style.minHeight = ''; });
+    if (matchMedia('(max-width: 560px)').matches) return;
+    let tallest = 0;
+    panels.forEach((panel, k) => {
+      TRIPLICATES.forEach(t => {
+        write(panel, t[k]);
+        tallest = Math.max(tallest, panel.words.offsetHeight);
+      });
+      write(panel, TRIPLICATES[current][k]);
+    });
+    panels.forEach(p => { p.words.style.minHeight = tallest + 'px'; });
+  };
+  level();
+  document.fonts.ready.then(level);
+  addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }

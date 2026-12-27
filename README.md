@@ -5,7 +5,7 @@ Ten sets of three concepts that form one framework. All thirty are drawn with th
 
 It is a static site with no build step: open `index.html`, or serve the folder from any static host.
 
-- `triplicates.js`: the terms and their meanings. Edit the wording here.
+- `triplicates.js`: the terms, their subtitles and texts. Edit the wording here.
 - `figures.js`: the thirty drawings, in the same order.
 - `site.js`, `site.css`: the page itself.
 - `fonts/`: Inter Tight, under the SIL Open Font License.
