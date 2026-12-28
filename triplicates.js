@@ -175,26 +175,24 @@ const TRIPLICATES = [
   ]
 ];
 
-// The About page, in the same form. A link turns the words it names, within the text, into a link.
+// The About page, in the same form.
 const ABOUT = {
   title: "In Triplicate",
   parts: [
     {
       term: "One",
-      subtitle: "One framework, held in three concepts.",
-      text: "Triplicates is a project by Max Ramsahoye. In ordinary use, a triplicate is one of three identical copies, like a form filled in three times. Here the word is turned around: the three are different concepts, and what they share is the framework they form. None of them contains the whole, and each is defined partly by the other two. Complicated is clearest beside simple and complex. Take one away, and the others lose their shape.",
-      link: { text: "Max Ramsahoye", href: "https://maxramsahoye.github.io/max/" }
+      subtitle: "What a triplicate is",
+      text: "A triplicate is usually one of three identical copies. On this site it means three different concepts that belong to the same framework. Simple, complicated and complex is an example. You could look up any of them separately, but it is much easier to see what complicated means with simple and complex next to it. Some of the ten sets are well known and others less so."
     },
     {
       term: "Two",
-      subtitle: "Two ways of telling: in words and in points.",
-      text: "The site is a small collection of these frameworks. Each concept is told twice: once in words, condensed from the Civilisation Theory Map, and once as a drawing. Every drawing is made from the same points, which move from one shape into the next, because a framework does something similar: it takes what is already there and arranges it so that a pattern shows. The words are there to be argued with, and the drawings to be remembered.",
-      link: { text: "Civilisation Theory Map", href: "https://maxramsahoye.github.io/civilisationtheory.map/#triplicates" }
+      subtitle: "What is on the site",
+      text: "There are ten triplicates, listed in the menu at the bottom. You can also use the left and right arrow keys. Each concept has a drawing, a short definition and a longer explanation. The drawings all use the same ninety-nine dots, which move into place when you switch. Some are pictures, like the temple and the tree. Others are closer to diagrams, and may only make sense once you have read the text."
     },
     {
       term: "Three",
-      subtitle: "Three is where a choice becomes a pattern.",
-      text: "Two concepts tend to harden into a choice between sides. A third can open the choice up, by joining them, passing beyond them or showing what both had left out. That is the purpose of the site: to offer frameworks small enough to hold in mind and large enough to think with. Some are stages, some are layers, and some are rival answers to one question. When you next meet a pair of opposites, look for the third."
+      subtitle: "What it is for",
+      text: "It is a thinking tool. With only two concepts it is easy to end up picking a side. People argue about whether globalism or localism is better, for example, while cosmo-localism asks which things should be shared globally and which should be made locally. A third concept often changes the question like that. If you are stuck between two options, go through the ten and see if one of them helps."
     }
   ]
 };
