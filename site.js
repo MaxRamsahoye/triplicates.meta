@@ -44,9 +44,9 @@
   const write = (panel, entry) => {
     for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part];
     if (entry.link) {
-      const a = make('a', '', entry.link.text);
+      const a = make('a', '', entry.link.text), [before, after] = entry.text.split(entry.link.text);
       a.href = entry.link.href;
-      panel.text.append(a);
+      panel.text.replaceChildren(before, a, after);
     }
   };
 

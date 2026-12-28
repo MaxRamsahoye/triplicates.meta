@@ -175,19 +175,20 @@ const TRIPLICATES = [
   ]
 ];
 
-// The About page, in the same form.
+// The About page, in the same form. A link turns the words it names, within the text, into a link.
 const ABOUT = {
   title: "In Triplicate",
   parts: [
     {
       term: "One",
       subtitle: "A framework is a single thought, held in more than one part.",
-      text: "Triplicates is a project by Max Ramsahoye. Most of its ideas are familiar on their own. Set beside two others, each says something that it could not say alone: complicated becomes clear next to simple and complex, and alignment makes sense only against catastrophe and dystopia. The aim each time is not three definitions but one picture, to be taken in at a glance and thought about for longer. Take one term away, and the other two lose their shape."
+      text: "Triplicates is a project by Max Ramsahoye. Most of its ideas are familiar on their own. Set beside two others, each says something that it could not say alone: complicated becomes clear next to simple and complex, and alignment makes sense only against catastrophe and dystopia. The aim each time is not three definitions but one picture, to be taken in at a glance and thought about for longer. Take one term away, and the other two lose their shape.",
+      link: { text: "Max Ramsahoye", href: "https://maxramsahoye.github.io/max/" }
     },
     {
       term: "Three",
       subtitle: "One is a statement, two is an argument, and three is a pattern.",
-      text: "Two terms tend to harden into a choice between sides. A third can open the choice up, by joining them, passing beyond them or showing what both had left out. The ten triplicates do this in different ways: some are stages, some are layers, and some are rival answers to one question. ",
+      text: "Two terms tend to harden into a choice between sides. A third can open the choice up, by joining them, passing beyond them or showing what both had left out. The ten triplicates do this in different ways: some are stages, some are layers, and some are rival answers to one question. Each has a fuller entry on the Civilisation Theory Map.",
       link: { text: "Each has a fuller entry on the Civilisation Theory Map.", href: "https://maxramsahoye.github.io/civilisationtheory.map/#triplicates" }
     },
     {

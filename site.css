@@ -44,8 +44,8 @@ article div { padding: 0; }
 h2 { font-size: calc(clamp(24px, 3.1vw, 48px) * var(--size)); line-height: 1.05; font-weight: var(--heading); letter-spacing: calc(-.035em * var(--tight)); }
 article p { margin-top: var(--step); max-width: 34em; font-size: calc(clamp(15.5px, 1.12vw, 18px) * var(--size)); line-height: 1.5; }
 article .subtitle { margin-top: calc(var(--step) * .8); font-size: calc(clamp(17px, 1.4vw, 22px) * var(--size)); font-weight: 500; line-height: 1.3; }
-article p a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-article p a:hover { color: var(--mark); }
+p a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+p a:hover { color: var(--mark); }
 
 /* The menu: one row, always at the bottom of the screen, scrolling sideways where it does not fit. */
 #all { position: sticky; bottom: 0; display: flex; overflow-x: auto; scrollbar-width: thin; background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
