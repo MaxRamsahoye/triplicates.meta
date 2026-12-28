@@ -177,7 +177,6 @@ const TRIPLICATES = [
 
 // The About page, in the same form.
 const ABOUT = {
-  title: "In Triplicate",
   parts: [
     {
       term: "One",

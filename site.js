@@ -61,7 +61,6 @@
     document.getElementById('info').setAttribute('aria-current', i === LAST);
     const menu = document.getElementById('all'), item = links[i];   // (kept in view where the menu scrolls)
     menu.scrollTo({ left: item.offsetLeft - (menu.clientWidth - item.offsetWidth) / 2, behavior: motion() });
-    document.querySelector('h1 a').textContent = i === LAST ? ABOUT.title : 'Triplicates';
     document.title = i === LAST ? 'Triplicates' : PAGES[i].map(p => p.term).join(', ') + ' | Triplicates';
   };
 
