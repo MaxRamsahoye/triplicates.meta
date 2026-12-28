@@ -112,6 +112,7 @@ p a:hover { color: var(--mark); }
 #index a:focus-visible { outline: 3px solid var(--mark); }
 #index div { display: flex; gap: 8%; margin-bottom: 14px; }
 #index svg { flex: 1; fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+#index svg:only-child { flex: 0 0 28%; }   /* one drawing, the size of one of three */
 #index .marked { stroke: var(--mark); }
 #index span { display: block; }
 /* Between the cards and the menu page: one fades away, then the other appears, settling into place. The header stays still. */

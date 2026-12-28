@@ -42,10 +42,10 @@
   });
 
   // The menu page. Each small drawing is two paths of dots, plain and marked.
-  const entries = PAGES.map((t, i) => {
+  const card = (href, figures, names) => {
     const a = make('a'), drawings = make('div');
-    a.href = links[i].getAttribute('href');
-    figures[i].forEach(dots => {
+    a.href = href;
+    figures.forEach(dots => {
       const svg = document.createElementNS(SVG, 'svg');
       svg.setAttribute('viewBox', '0 0 100 100');
       svg.setAttribute('aria-hidden', 'true');
@@ -57,10 +57,22 @@
       }
       drawings.append(svg);
     });
-    a.append(drawings, ...[...links[i].children].map(name => name.cloneNode(true)));
+    a.append(drawings, ...names.map(name => make('span', '', name)));
     return a;
+  };
+  const entries = PAGES.map((t, i) => card(links[i].getAttribute('href'), figures[i], i === LAST ? ['About'] : t.map(p => p.term)));
+  // Max's own card: the M of civilisationtheory.map, as ninety-nine dots along its outline.
+  const corners = [[10, 90], [10, 10], [30, 10], [50, 40], [70, 10], [90, 10], [90, 90], [70, 90], [70, 46], [50, 74], [30, 46], [30, 90], [10, 90]];
+  const sides = corners.slice(1).map((to, i) => [corners[i], to, Math.hypot(to[0] - corners[i][0], to[1] - corners[i][1])]);
+  const around = sides.reduce((sum, side) => sum + side[2], 0);
+  const letter = Array.from({ length: 99 }, (_, n) => {
+    let along = n / 99 * around, k = 0;
+    while (along > sides[k][2]) along -= sides[k++][2];
+    const [from, to, length] = sides[k], at = j => from[j] + (to[j] - from[j]) * along / length;
+    return [at(0), at(1), k === 2 || k === 3 || k === 8 || k === 9];
   });
-  document.getElementById('index').append(entries[LAST], make('hr'), ...entries.slice(0, LAST));   // About first, above a line
+  const max = card('https://maxramsahoye.github.io/max/', [letter], ['Max Ramsahoye']);
+  document.getElementById('index').append(entries[LAST], max, make('hr'), ...entries.slice(0, LAST));   // About and Max first, above a line
 
   const write = (panel, entry) => {
     for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part];
