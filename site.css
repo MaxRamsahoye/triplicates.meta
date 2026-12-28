@@ -40,7 +40,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 article { position: relative; display: flex; flex-direction: column; justify-content: center; padding: var(--space) 0; }
 /* The dividing lines, halfway between the columns. */
 article + article::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); border-left: 1px solid var(--line); }
-article svg { flex: none; display: block; width: 46%; max-height: 20vh; margin: 0 auto var(--step); }
+article svg { flex: none; display: block; width: 62%; max-height: 27vh; margin: 0 auto var(--step); }
 article circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s; }
 article circle.marked { fill: var(--mark); }
 article div { padding: 0; }
@@ -62,21 +62,32 @@ p a:hover { color: var(--mark); }
 
 /* On a laptop's shorter screen, the drawings give way so that the cards still fit above the menu. */
 @media (min-width: 861px) and (max-height: 1000px) {
-  article svg { max-height: 11.5vh; }
-  article p { line-height: 1.42; }
+  :root { --space: clamp(18px, 2.4vh, 24px); }
+  header { padding: 14px var(--gutter) 10px; }
+  article svg { max-height: 16.5vh; }
+  article p { line-height: 1.39; }
+  article .subtitle { line-height: 1.26; }
+  #all a { padding-block: 9px; }
 }
 @media (max-width: 1180px) {
   header { column-gap: 18px; }
   header p { font-size: calc(16px * var(--size)); }
 }
-@media (max-width: 860px) {
-  :root { --gap: 48px; }
+@media (max-width: 1000px) {
   header { column-gap: 12px; }
   #options { margin-left: auto; }
   header p { order: 1; }
   header p:not(#credit) { flex: 1 0 calc(100% - 220px); }
 }
+@media (max-width: 640px) {
+  header p, header p:not(#credit) { flex-basis: 100%; }
+  #credit { margin-left: 0; }
+}
+@media (max-width: 860px) {
+  :root { --gap: 48px; }
+}
 @media (max-width: 560px) {
+  article svg { width: 54%; }
   h1 { font-size: 30px; }
   header p, header p:not(#credit) { flex-basis: 100%; font-size: calc(15px * var(--size)); }
   article + article::before { inset: calc(var(--gap) / -2) calc(-1 * var(--gutter)) auto; border-left: 0; border-top: 1px solid var(--line); }
