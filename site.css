@@ -176,6 +176,9 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
 /* The number in the corner of each box, which is also its key. */
 #all a, #index a { position: relative; }
 [data-number]::after { content: attr(data-number); content: attr(data-number) / ""; position: absolute; top: 4px; right: 6px; font-size: 14px; font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; opacity: .75; }
+/* In the menu at the bottom it shows only on the selected item and the one pointed at, so that it is clear whose it is. */
+#all a::after { opacity: 0; transition: opacity .2s; }
+#all a:is(:hover, :focus-visible, [aria-current])::after { opacity: .75; }
 
 /* On a laptop's shorter screen, the drawings give way so that the cards still fit above the menu. */
 @media (min-width: 861px) and (max-height: 1000px) {
@@ -237,4 +240,4 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
   article .subtitle { font-size: calc(22px * var(--size)); }
 }
 @media (max-width: 389px) { #options { --cell: 36px; } }
-@media (prefers-reduced-motion: reduce) { html:not(.loading) #tagline { animation-duration: .01s; } #arrow, #loader svg { animation: none; } article circle, article div, #tray, #options .swatch, #all, #all a, #loader { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.loading) #tagline { animation-duration: .01s; } #arrow, #loader svg { animation: none; } article circle, article div, #tray, #options .swatch, #all, #all a, #all a::after, #loader { transition: none; } }
