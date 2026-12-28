@@ -177,5 +177,13 @@
     if (!shut) closeIn(4000);   // a finger needs a little longer
   });
   closeIn(1000);
+  // Each option has a letter, shown when the pointer rests on its icon.
+  addEventListener('keydown', e => {
+    if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const button = buttons.find(b => b.getAttribute('aria-keyshortcuts') === e.key.toUpperCase());
+    if (!button) return;
+    button.click();
+    if (fold.contains(button)) { open(true); closeIn(1000); }   // so that the change can be seen
+  });
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }

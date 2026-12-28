@@ -24,9 +24,12 @@ h1 { font-size: calc(36px * var(--size)); line-height: 1.05; font-weight: var(--
 h1 a { color: inherit; text-decoration: none; }
 h1 a:hover { color: var(--mark); }
 h1 a:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
-header p { font-size: calc(19px * var(--size)); line-height: 1.35; }
+header p { font-size: calc(16px * var(--size)); line-height: 1.35; }
 
 #credit { margin-left: auto; }
+/* The description is there for a second, then slides away. */
+#tagline { animation: leave .7s 1s ease-in both; }
+@keyframes leave { to { opacity: 0; transform: translateX(-28px); } }
 #options { --cell: 32px; display: flex; align-self: center; }
 #fold { display: flex; }
 /* The icons in the tray slide into the three dots, which stay where they are. */
@@ -56,7 +59,7 @@ article circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, 
 article circle.marked { fill: var(--mark); }
 article div { padding: 0; }
 h2 { font-size: calc(clamp(24px, 3.1vw, 48px) * var(--size)); line-height: 1.05; font-weight: var(--heading); letter-spacing: calc(-.035em * var(--tight)); }
-article p { margin-top: var(--step); max-width: 34em; font-size: calc(clamp(17px, 1.25vw, 20px) * var(--size)); line-height: 1.5; }
+article p { margin-top: var(--step); max-width: 34em; font-size: calc(clamp(16px, 1.17vw, 18.7px) * var(--size)); line-height: 1.5; }
 article .subtitle { margin-top: calc(var(--step) * .8); font-size: calc(clamp(20px, 1.6vw, 26px) * var(--size)); font-weight: 500; line-height: 1.3; }
 p a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 p a:hover { color: var(--mark); }
@@ -87,7 +90,7 @@ p a:hover { color: var(--mark); }
 }
 @media (max-width: 1270px) {
   header { column-gap: 18px; }
-  header p { font-size: calc(16px * var(--size)); }
+  header p { font-size: calc(15px * var(--size)); }
   #options { --cell: 30px; }
 }
 /* Two rows: the title and the options, then the description and the credit. */
@@ -99,6 +102,9 @@ p a:hover { color: var(--mark); }
 @media (max-width: 680px) {
   header { grid-template-columns: auto 1fr; }
   header p, #credit { grid-area: auto / 1 / auto / -1; margin: 0; }
+  /* On its own row, it closes the row behind it. */
+  #tagline { overflow: hidden; max-height: 3em; animation-name: leave, close-row; }
+  @keyframes close-row { to { max-height: 0; margin-bottom: -8px; } }
 }
 @media (max-width: 860px) {
   :root { --gap: 48px; }
@@ -113,8 +119,8 @@ p a:hover { color: var(--mark); }
   article + article::before { inset: calc(var(--gap) / -2) calc(-1 * var(--gutter)) auto; border-left: 0; border-top: 1px solid var(--line); }
   #triplicate { grid-template-columns: minmax(0, 1fr); }
   h2 { font-size: calc(32px * var(--size)); }
-  article p { font-size: calc(18.5px * var(--size)); }
+  article p { font-size: calc(17.5px * var(--size)); }
   article .subtitle { font-size: calc(22px * var(--size)); }
 }
 @media (max-width: 389px) { #options { --cell: 24px; } }
-@media (prefers-reduced-motion: reduce) { article circle, #tray, #options .swatch { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #tagline { animation-duration: .01s; } article circle, #tray, #options .swatch { transition: none; } }
