@@ -12,4 +12,4 @@ It is a static site with no build step: open `index.html`, or serve the folder f
 
 Each triplicate has its own link, such as `#simple-complicated-complex`. The homepage is the About page; its wording is at the end of `triplicates.js`. The left and right arrow keys move between them all.
 
-The icons at the top right, which tuck into the three dots after two seconds, switch the serif font, the dividing lines, the band colour and the dark theme. The defaults (dark, no lines, a band behind the menu only, serif) are set on the `<html>` tag in `index.html`.
+The icons at the top right, some of which tuck into the three dots after a second, switch the serif font, the dividing lines, the band colour and the dark theme. The defaults (dark, no lines, a band behind the menu only, serif) are set on the `<html>` tag in `index.html`.

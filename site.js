@@ -132,32 +132,32 @@
       if (option === 'font') { level(); document.fonts.ready.then(level); }
     });
   });
-  // The options tuck themselves away after two seconds, and come back on hover, focus or a tap on the dots.
-  const options = document.getElementById('options'), more = document.getElementById('more');
+  // The font, lines and band icons tuck themselves away after a second, and come back on hover, focus or a tap on the dots.
+  const fold = document.getElementById('fold'), more = document.getElementById('more');
   const mouse = matchMedia('(hover: hover)');
   let timer;
   const open = on => {
     clearTimeout(timer);
-    options.classList.toggle('closed', !on);
+    fold.classList.toggle('closed', !on);
     more.setAttribute('aria-expanded', on);
   };
   const closeIn = ms => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if ((mouse.matches && options.matches(':hover')) || options.querySelector(':focus-visible')) return;
+      if ((mouse.matches && fold.matches(':hover')) || fold.querySelector(':focus-visible')) return;
       open(false);
     }, ms);
   };
-  options.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(true); });
-  options.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeIn(2000); });
-  options.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) open(true); });
-  options.addEventListener('focusout', () => closeIn(2000));
-  options.addEventListener('click', e => {
+  fold.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(true); });
+  fold.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeIn(1000); });
+  fold.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) open(true); });
+  fold.addEventListener('focusout', () => closeIn(1000));
+  fold.addEventListener('click', e => {
     if (mouse.matches) return;
-    const shut = more.contains(e.target) && !options.classList.contains('closed');
+    const shut = more.contains(e.target) && !fold.classList.contains('closed');
     open(!shut);
     if (!shut) closeIn(4000);   // a finger needs a little longer
   });
-  closeIn(2000);
+  closeIn(1000);
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }

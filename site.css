@@ -26,11 +26,12 @@ header p { font-size: calc(19px * var(--size)); line-height: 1.35; }
 
 #credit { margin-left: auto; }
 #options { --cell: 32px; display: flex; align-self: center; }
-/* The icons slide into the three dots, which stay where they are. */
+#fold { display: flex; }
+/* The icons in the tray slide into the three dots, which stay where they are. */
 #more { order: 1; }
-#tray { overflow: hidden; width: calc(5 * var(--cell)); transition: width .4s cubic-bezier(.5, 0, .15, 1), opacity .3s, visibility 0s; }
-#tray div { display: flex; width: calc(5 * var(--cell)); }
-#options.closed #tray { width: 0; opacity: 0; visibility: hidden; transition-delay: 0s, .1s, .4s; }
+#tray { overflow: hidden; width: calc(3 * var(--cell)); transition: width .4s cubic-bezier(.5, 0, .15, 1), opacity .3s, visibility 0s; }
+#tray div { display: flex; width: calc(3 * var(--cell)); }
+#fold.closed #tray { width: 0; opacity: 0; visibility: hidden; transition-delay: 0s, .1s, .4s; }
 #options button, #options a { flex: none; display: grid; place-items: center; width: var(--cell); height: var(--cell); padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
 #options svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* Each icon shows the present setting: moon or sun, lines or none, which bands, T with serifs or without. */
