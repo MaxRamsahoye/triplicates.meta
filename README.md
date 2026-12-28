@@ -12,6 +12,6 @@ It is a static site with no build step: open `index.html`, or serve the folder f
 
 Each triplicate has its own link, such as `#simple-complicated-complex`. The homepage is the About page; its wording is at the end of `triplicates.js`. The left and right arrow keys move between them all.
 
-The icons at the top right, some of which tuck into the palette after two seconds, switch the serif font, the dividing lines, the bands, the coloured menu, the accent colour (blue or orange) and the dark theme. The defaults (dark, no lines, a band behind the menu only, a coloured menu, blue, serif) are set on the `<html>` tag in `index.html`. Each also has a letter: F (font), L (lines), B (bands), M (coloured menu), C (accent colour) and T (theme).
+The icons at the top right, some of which tuck into the palette after a second, switch the serif font, the dividing lines, the bands, the coloured menu, the accent colour (blue or orange) and the dark theme. The defaults (dark, no lines, a band behind the menu only, a coloured menu, blue, serif) are set on the `<html>` tag in `index.html`. Each also has a letter: F (font), L (lines), B (bands), M (coloured menu), C (accent colour) and T (theme).
 
 The three-line icon opens the menu page (`#menu`). On wide screens the bottom menu fades after four seconds and returns on hover; under 1100px it is replaced by a bar with the previous and next triplicates and a link to the menu page.

@@ -42,7 +42,7 @@
   });
 
   // The menu page. Each small drawing is two paths of dots, plain and marked.
-  PAGES.forEach((t, i) => {
+  const entries = PAGES.map((t, i) => {
     const a = make('a'), drawings = make('div');
     a.href = links[i].getAttribute('href');
     figures[i].forEach(dots => {
@@ -58,9 +58,9 @@
       drawings.append(svg);
     });
     a.append(drawings, ...[...links[i].children].map(name => name.cloneNode(true)));
-    document.getElementById('index').append(a);
+    return a;
   });
-  const entries = [...document.querySelectorAll('#index a')];
+  document.getElementById('index').append(entries[LAST], make('hr'), ...entries.slice(0, LAST));   // About first, above a line
 
   const write = (panel, entry) => {
     for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part];
@@ -107,8 +107,16 @@
   };
   // A reader well down the cards (as on a phone) is taken back to the first of the new ones.
   const arrive = () => {
+    // Between the cards and the menu page, one fades into the other.
+    const listing = document.body.classList.contains('listing');
+    if (listing !== (location.hash === '#menu')) {
+      if (!document.startViewTransition || motion() === 'auto') return route();
+      const fade = document.startViewTransition(route);
+      [fade.ready, fade.finished].forEach(p => p.catch(() => {}));   // cut short by another, which is fine
+      return;
+    }
     route();
-    if (document.body.classList.contains('listing')) return;
+    if (listing) return;
     const cards = document.getElementById('triplicate'), { top, height } = cards.getBoundingClientRect();
     if (top < -height / 4) cards.scrollIntoView({ behavior: motion() });
   };
@@ -186,7 +194,7 @@
   }));
   refresh();
 
-  // The display options tuck themselves into the palette after two seconds, and come back on hover, focus or a tap on it.
+  // The display options tuck themselves into the palette after a second, and come back on hover, focus or a tap on it.
   const fold = document.getElementById('fold'), more = document.getElementById('more');
   const mouse = matchMedia('(hover: hover)');
   let timer;
@@ -203,14 +211,14 @@
     }, ms);
   };
   fold.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(true); });
-  fold.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeIn(2000); });
+  fold.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeIn(1000); });
   fold.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) open(true); });
-  fold.addEventListener('focusout', () => closeIn(2000));
+  fold.addEventListener('focusout', () => closeIn(1000));
   fold.addEventListener('click', e => {
     if (mouse.matches) return;
     const shut = more.contains(e.target) && !fold.classList.contains('closed');
     open(!shut);
-    if (!shut) closeIn(8000);   // a finger needs a little longer
+    if (!shut) closeIn(4000);   // a finger needs a little longer
   });
 
   // The menu fades after four seconds, and comes back on hover, focus or a tap.
@@ -238,7 +246,7 @@
   if (matchMedia('(max-width: 680px)').matches) open(false);   // on a phone the options drop down only when asked for
   Promise.all([wait(motion() === 'auto' ? 0 : 3000), Promise.race([document.fonts.ready, wait(4000)])]).then(() => {
     root.classList.remove('loading');
-    closeIn(2000);
+    closeIn(1000);
     showMenu(4000);
   });
 
@@ -248,7 +256,7 @@
     const button = buttons.find(b => b.getAttribute('aria-keyshortcuts') === e.key.toUpperCase());
     if (!button) return;
     button.click();
-    if (fold.contains(button)) { open(true); closeIn(2000); }   // so that the change can be seen
+    if (fold.contains(button)) { open(true); closeIn(1000); }   // so that the change can be seen
     if (/band|menu|accent/.test(button.dataset.option)) showMenu(4000);
   });
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
