@@ -41,6 +41,27 @@
     return a;
   });
 
+  // The menu page. Each small drawing is two paths of dots, plain and marked.
+  PAGES.forEach((t, i) => {
+    const a = make('a'), drawings = make('div');
+    a.href = links[i].getAttribute('href');
+    figures[i].forEach(dots => {
+      const svg = document.createElementNS(SVG, 'svg');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('aria-hidden', 'true');
+      for (const marked of [false, true]) {
+        const path = document.createElementNS(SVG, 'path');
+        path.setAttribute('d', dots.filter(d => !!d[2] === marked).map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}h.01`).join(''));
+        if (marked) path.setAttribute('class', 'marked');
+        svg.append(path);
+      }
+      drawings.append(svg);
+    });
+    a.append(drawings, ...[...links[i].children].map(name => name.cloneNode(true)));
+    document.getElementById('index').append(a);
+  });
+  const entries = [...document.querySelectorAll('#index a')];
+
   const write = (panel, entry) => {
     for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part];
   };
@@ -56,26 +77,44 @@
   const show = i => {
     if (i === current) return;
     current = i;
+    panels.forEach((panel, k) => write(panel, PAGES[i][k]));
+    draw();
+    [links, entries].forEach(list => list.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    const n = PAGES.length, href = k => links[(k + n) % n].getAttribute('href');
+    document.getElementById('previous').href = href(i - 1);
+    document.getElementById('next').href = href(i + 1);
+    document.getElementById('here').textContent = [...links[i].children].map(name => name.textContent).join(', ');
+    centre(motion());
+  };
+  // The dots wait for the loading screen to go before they move into place.
+  const draw = () => {
+    if (document.documentElement.classList.contains('loading')) return;
     panels.forEach((panel, k) => {
-      write(panel, PAGES[i][k]);
-      figures[i][k].forEach(([x, y, marked], n) => {
+      figures[current][k].forEach(([x, y, marked], n) => {
         panel.dots[n].style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
         panel.dots[n].classList.toggle('marked', !!marked);
       });
     });
-    links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    document.getElementById('info').setAttribute('aria-current', i === LAST);
-    centre(motion());
-    document.title = i === LAST ? 'Triplicates' : PAGES[i].map(p => p.term).join(', ') + ' | Triplicates';
   };
 
   const route = () => {
-    const i = slugs.indexOf(location.hash.slice(1));
-    show(i < 0 ? LAST : i);
+    const menu = location.hash === '#menu', was = document.body.classList.contains('listing'), i = slugs.indexOf(location.hash.slice(1));
+    document.body.classList.toggle('listing', menu);
+    if (!menu || current < 0) show(i < 0 ? LAST : i);
+    if (was && !menu) settle();
+    // On the menu page the same icon closes it, going back to the triplicate that was open.
+    const burger = document.getElementById('burger');
+    burger.setAttribute('href', menu ? links[current].getAttribute('href') : '#menu');
+    burger.title = menu ? 'Close menu' : 'Menu';
+    burger.setAttribute('aria-label', burger.title);
+    document.getElementById('info').setAttribute('aria-current', current === LAST && !menu);
+    document.title = menu ? 'Menu | Triplicates' : current === LAST ? 'Triplicates' : PAGES[current].map(p => p.term).join(', ') + ' | Triplicates';
+    if (menu || was) scrollTo(0, 0);
   };
   // A reader well down the cards (as on a phone) is taken back to the first of the new ones.
   const arrive = () => {
     route();
+    if (document.body.classList.contains('listing')) return;
     const cards = document.getElementById('triplicate'), { top, height } = cards.getBoundingClientRect();
     if (top < -height / 4) cards.scrollIntoView({ behavior: motion() });
   };
@@ -85,11 +124,11 @@
     if (location.hash) history.pushState(null, '', HOME);
     arrive();
   };
-  document.querySelectorAll('a[href="./"]').forEach(a => a.addEventListener('click', e => {
-    if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  document.addEventListener('click', e => {
+    if (!e.target.closest('a[href="./"]') || e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     home();
-  }));
+  });
   addEventListener('keydown', e => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -97,16 +136,16 @@
     const n = PAGES.length, i = (current + step + n) % n;
     if (links.includes(document.activeElement)) links[i].focus({ preventScroll: true });
     if (i === LAST) home(); else location.hash = slugs[i];
-    show(i); // at once, so that quick presses each count
+    if (!document.body.classList.contains('listing')) show(i); // at once, so that quick presses each count
   });
   if (location.hash === '#about') history.replaceState(null, '', HOME);   // its old address
-  route();
 
   // Side by side, the cards keep the height of the longest entry, so that the list below stays put.
   let width = 0;
   const level = () => {
     width = innerWidth;
     panels.forEach(p => { p.words.style.minHeight = ''; });
+    if (document.body.classList.contains('listing')) return;   // measured on leaving the menu page
     if (matchMedia('(max-width: 560px)').matches) return;
     let tallest = 0;
     panels.forEach((panel, k) => {
@@ -119,8 +158,11 @@
     panels.forEach(p => { p.words.style.minHeight = tallest + 'px'; });
   };
   const settle = () => { level(); centre('auto'); };
+  route();
   settle();
   document.fonts.ready.then(settle);
+  document.fonts.addEventListener('loadingdone', settle);   // a font first used later on
+
   // Each option is on or off, or goes round a list of settings; the choice is kept for the next visit.
   const root = document.documentElement, buttons = [...document.querySelectorAll('#options [data-option]')];
   const refresh = () => {
@@ -146,11 +188,11 @@
       set(option, values[(values.indexOf(root.dataset[option]) + 1) % values.length]);
     }
     refresh();
-    if (option === 'font') { settle(); document.fonts.ready.then(settle); }
+    if (option === 'font') settle();
   }));
   refresh();
 
-  // The icons to the left of the dots tuck themselves away after a second, and come back on hover, focus or a tap on the dots.
+  // The display options tuck themselves into the palette after a second, and come back on hover, focus or a tap on it.
   const fold = document.getElementById('fold'), more = document.getElementById('more');
   const mouse = matchMedia('(hover: hover)');
   let timer;
@@ -176,7 +218,37 @@
     open(!shut);
     if (!shut) closeIn(4000);   // a finger needs a little longer
   });
-  closeIn(1000);
+
+  // The menu fades after two seconds, and comes back on hover, focus or a tap.
+  const foot = document.getElementById('foot');
+  let footTimer;
+  const showMenu = ms => {
+    clearTimeout(footTimer);
+    foot.classList.remove('closed');
+    if (ms) footTimer = setTimeout(() => {
+      if ((mouse.matches && foot.matches(':hover')) || foot.querySelector(':focus-visible')) return;
+      foot.classList.add('closed');
+    }, ms);
+  };
+  foot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showMenu(); });
+  foot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showMenu(2000); });
+  foot.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) showMenu(); });
+  foot.addEventListener('focusout', () => showMenu(2000));
+  foot.addEventListener('click', () => { if (!mouse.matches) showMenu(4000); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('listing')) document.getElementById('burger').click();
+  });
+
+  // The loading screen stays for its short animation, and until the fonts are in (four seconds at most).
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  if (matchMedia('(max-width: 680px)').matches) open(false);   // on a phone the options drop down only when asked for
+  Promise.all([wait(motion() === 'auto' ? 0 : 1500), Promise.race([document.fonts.ready, wait(4000)])]).then(() => {
+    root.classList.remove('loading');
+    draw();
+    closeIn(1000);
+    showMenu(2000);
+  });
+
   // Each option has a letter, shown when the pointer rests on its icon.
   addEventListener('keydown', e => {
     if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -184,6 +256,7 @@
     if (!button) return;
     button.click();
     if (fold.contains(button)) { open(true); closeIn(1000); }   // so that the change can be seen
+    if (/band|menu|accent/.test(button.dataset.option)) showMenu(2000);
   });
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }
