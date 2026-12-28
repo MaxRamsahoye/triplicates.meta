@@ -25,14 +25,14 @@ h1 a:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
 header p { font-size: calc(19px * var(--size)); line-height: 1.35; }
 
 #credit { margin-left: auto; }
-#options { --cell: 40px; display: flex; align-self: center; }
+#options { --cell: 32px; display: flex; align-self: center; }
 /* The icons slide into the three dots, which stay where they are. */
 #more { order: 1; }
 #tray { overflow: hidden; width: calc(5 * var(--cell)); transition: width .4s cubic-bezier(.5, 0, .15, 1), opacity .3s, visibility 0s; }
 #tray div { display: flex; width: calc(5 * var(--cell)); }
 #options.closed #tray { width: 0; opacity: 0; visibility: hidden; transition-delay: 0s, .1s, .4s; }
 #options button, #options a { flex: none; display: grid; place-items: center; width: var(--cell); height: var(--cell); padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
-#options svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#options svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* Each icon shows the present setting: moon or sun, lines or none, which bands, T with serifs or without. */
 #options [aria-pressed="true"] .off, #options [aria-pressed="false"] .on { display: none; }
 [data-band="menu"] .head, [data-band="none"] :is(.head, .foot) { display: none; }
@@ -79,7 +79,7 @@ p a:hover { color: var(--mark); }
 @media (max-width: 1270px) {
   header { column-gap: 18px; }
   header p { font-size: calc(16px * var(--size)); }
-  #options { --cell: 36px; }
+  #options { --cell: 30px; }
 }
 /* Two rows: the title and the options, then the description and the credit. */
 @media (max-width: 1100px) {
@@ -98,7 +98,7 @@ p a:hover { color: var(--mark); }
   article svg { width: 54%; }
   h1 { font-size: 30px; }
   #options { --cell: 29px; }
-  #options svg { width: 21px; height: 21px; }
+  #options svg { width: 18px; height: 18px; }
   header p { font-size: calc(15px * var(--size)); }
   article + article::before { inset: calc(var(--gap) / -2) calc(-1 * var(--gutter)) auto; border-left: 0; border-top: 1px solid var(--line); }
   #triplicate { grid-template-columns: minmax(0, 1fr); }
