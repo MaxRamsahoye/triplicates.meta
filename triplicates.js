@@ -181,7 +181,7 @@ const ABOUT = {
     {
       term: "One",
       subtitle: "What a triplicate is",
-      text: "A triplicate is usually one of three identical copies. On this site it means three different concepts that belong to the same framework. Simple, complicated and complex is an example. You could look up any of them separately, but it is much easier to see what complicated means with simple and complex next to it. Some of the ten sets are well known and others less so."
+      text: "A triplicate is usually one of three identical copies. On this site it means three different concepts that belong to the same framework. Simple, complicated and complex is an example. You could look up any of them separately, but it is much easier to see what complicated means with simple and complex next to it."
     },
     {
       term: "Two",
@@ -191,7 +191,7 @@ const ABOUT = {
     {
       term: "Three",
       subtitle: "What it is for",
-      text: "It is a thinking tool. With only two concepts it is easy to end up picking a side. People argue about whether globalism or localism is better, for example, while cosmo-localism asks which things should be shared globally and which should be made locally. A third concept often changes the question like that. If you are stuck between two options, go through the ten and see if one of them helps."
+      text: "It is a thinking tool. With only two concepts it is easy to end up picking a side. People argue about whether globalism or localism is better, for example, while cosmo-localism asks which things should be shared globally and which should be made locally. A third concept often changes the question like that."
     }
   ]
 };
