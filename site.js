@@ -244,7 +244,7 @@
     if (!shut) closeIn(4000);   // a finger needs a little longer
   });
 
-  // The menu fades after four seconds, and comes back on hover, focus or a tap.
+  // The menu fades four seconds after the page opens, comes back on hover, focus or a tap, and then fades after two.
   const foot = document.getElementById('foot');
   let footTimer;
   const showMenu = ms => {
@@ -256,10 +256,10 @@
     }, ms);
   };
   foot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showMenu(); });
-  foot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showMenu(4000); });
+  foot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showMenu(2000); });
   foot.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) showMenu(); });
-  foot.addEventListener('focusout', () => showMenu(4000));
-  foot.addEventListener('click', () => { if (!mouse.matches) showMenu(8000); });
+  foot.addEventListener('focusout', () => showMenu(2000));
+  foot.addEventListener('click', () => { if (!mouse.matches) showMenu(4000); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.body.classList.contains('listing')) document.getElementById('burger').click();
   });
@@ -280,7 +280,7 @@
     if (!button) return;
     button.click();
     if (fold.contains(button)) { open(true); closeIn(1000); }   // so that the change can be seen
-    if (/band|menu|accent/.test(button.dataset.option)) showMenu(4000);
+    if (/band|menu|accent/.test(button.dataset.option)) showMenu(2000);
   });
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }
