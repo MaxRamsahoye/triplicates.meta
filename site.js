@@ -36,6 +36,7 @@
     const a = make('a');
     a.href = i === LAST ? './' : '#' + slugs[i];
     (i === LAST ? ['About'] : t.map(p => p.term)).forEach(name => a.append(make('span', '', name)));
+    a.style.setProperty('--step-along', i / LAST);
     document.getElementById('all').append(a);
     return a;
   });
