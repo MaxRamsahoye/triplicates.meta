@@ -58,9 +58,9 @@ article { position: relative; display: flex; flex-direction: column; justify-con
 /* The dividing lines, halfway between the columns. */
 article + article::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); width: 1px; box-shadow: inset var(--hair) 0 var(--line); }
 article svg { flex: none; display: block; width: 62%; max-height: 27vh; margin: 0 auto var(--step); }
-article circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s; }
+article circle, #loader circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s; }
 .loading article circle { transition: none; }
-article circle.marked { fill: var(--mark); }
+article circle.marked, #loader circle.marked { fill: var(--mark); }
 article div { padding: 0; }
 h2 { font-size: calc(clamp(24px, 3.1vw, 48px) * var(--size)); line-height: 1.05; font-weight: var(--heading); letter-spacing: calc(-.035em * var(--tight)); }
 article p { margin-top: var(--step); max-width: 34em; font-size: calc(clamp(16px, 1.17vw, 18.7px) * var(--size)); line-height: 1.5; }
@@ -129,13 +129,11 @@ header { view-transition-name: header; }
 @keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
 body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
 
-/* The loading screen: the dots form a 3, a 2 and a 1, a second each. */
+/* The loading screen: the dots form a 3, a 2 and a 1, moving as they do in the drawings. */
 #loader { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .loading #loader { opacity: 1; visibility: visible; animation: give-up 0s 6s forwards; }
 @keyframes give-up { to { opacity: 0; visibility: hidden; } }
 #loader svg { height: min(42vh, 340px); overflow: visible; animation: appear .3s both; }
-#loader circle { fill: var(--ink); transition: transform .6s cubic-bezier(.5, 0, .15, 1); }
-#loader .marked { fill: var(--mark); }
 @keyframes appear { from { opacity: 0; } }
 
 /* On a laptop's shorter screen, the drawings give way so that the cards still fit above the menu. */
