@@ -75,10 +75,17 @@ p a:hover { color: var(--mark); }
 :root { --rail: 36px; }
 #map { position: fixed; z-index: 1; left: calc(var(--gutter) - 10px); top: calc(50% - 21px); padding: 11px; color: inherit; }
 #map svg { display: block; width: 20px; height: 20px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linejoin: miter; }
-#map path { vector-effect: non-scaling-stroke; }
+/* Previous and next, facing it on the right edge. */
+#step { position: fixed; z-index: 1; right: calc(var(--gutter) - 10px); top: calc(50% - 40px); }
+#step a { display: block; padding: 10px; color: inherit; }
+#step svg { display: block; width: 20px; height: 20px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linejoin: miter; transform: rotate(90deg); }
+#step a:first-child svg { transform: rotate(-90deg); }
+#step a:hover { color: var(--mark); }
+#step a:focus-visible { outline: 3px solid var(--mark); outline-offset: -3px; }
+#step path, #map path { vector-effect: non-scaling-stroke; }
 #map:hover { color: var(--mark); }
 #map:focus-visible { outline: 3px solid var(--mark); outline-offset: -3px; }
-.listing #map { display: none; }
+.listing :is(#map, #step) { display: none; }
 
 /* The menu: one row, always at the bottom of the screen, scrolling sideways where it does not fit. */
 #foot { position: sticky; bottom: 0; box-shadow: 0 calc(-1 * var(--hair)) var(--line); }
@@ -182,7 +189,7 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
   header { display: grid; grid-template-columns: 1fr auto; }
   #options { grid-area: 1 / 2; justify-self: end; }
   #credit { grid-area: 2 / 2; }
-  #all, #arrow { display: none; }
+  #all, #arrow, #step { display: none; }   /* (the bar has its own arrows) */
   #bar { display: flex; }
 }
 @media (max-width: 680px) {

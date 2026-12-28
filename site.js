@@ -105,10 +105,14 @@
       });
     });
     [links, entries].forEach(list => list.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-    const n = PAGES.length, href = k => links[(k + n) % n].getAttribute('href');
-    document.getElementById('previous').href = href(i - 1);
-    document.getElementById('next').href = href(i + 1);
-    document.getElementById('here').textContent = [...links[i].children].map(name => name.textContent).join(', ');
+    const names = link => [...link.children].map(name => name.textContent).join(', ');
+    document.querySelectorAll('[data-step]').forEach(a => {
+      const to = links[(i + +a.dataset.step + PAGES.length) % PAGES.length];
+      a.setAttribute('href', to.getAttribute('href'));
+      a.title = (a.dataset.step < 0 ? 'Previous: ' : 'Next: ') + names(to);
+      a.setAttribute('aria-label', a.title);
+    });
+    document.getElementById('here').textContent = names(links[i]);
     const map = document.getElementById('map');
     map.href = MAP + (i === LAST ? 'triplicates' : ELSEWHERE[slugs[i]] || slugs[i]);
     map.title = (i === LAST ? 'Triplicates' : PAGES[i].map(p => p.term).join(', ')) + ' on the Civilisation Theory Map';
