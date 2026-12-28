@@ -24,7 +24,36 @@ document.documentElement.classList.add('loading');
 </script>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="marked" cx="16" cy="9" r="6"/><circle cx="8" cy="23" r="6"/><circle cx="24" cy="23" r="6"/></svg><p><span>3</span><span>2</span><span>1</span></p></div>
+<div id="loader" aria-hidden="true"><svg viewBox="0 0 100 140"></svg></div>
+<script>
+// The loading screen counts down with the ninety-nine dots: each number is three strands of thirty-three.
+{
+  const svg = document.querySelector('#loader svg'), make = tag => svg.appendChild(document.createElementNS(svg.namespaceURI, tag));
+  const numbers = ['M22 32C28 17 39 10 52 10C69 10 79 21 79 36C79 53 66 63 46 65C69 65 83 78 83 97C83 117 69 130 49 130C34 130 23 122 17 107', 'M20 40C20 21 33 10 50 10C68 10 80 21 80 39C80 62 52 88 20 128H84', 'M28 36L56 12V130'].map(d => {
+    const path = make('path'), points = [];
+    path.setAttribute('d', d);
+    const length = path.getTotalLength();
+    for (let n = 0; n < 99; n++) {
+      const along = Math.floor(n / 3) / 32 * length, a = path.getPointAtLength(Math.max(0, along - .5)), b = path.getPointAtLength(Math.min(length, along + .5));
+      const size = Math.hypot(b.x - a.x, b.y - a.y) || 1, off = (n % 3 - 1) * 5.2;
+      points.push([(a.x + b.x) / 2 - (b.y - a.y) / size * off, (a.y + b.y) / 2 + (b.x - a.x) / size * off]);
+    }
+    path.remove();
+    return points;
+  });
+  const dots = numbers[0].map((_, n) => {
+    const dot = make('circle');
+    dot.setAttribute('r', 1.7);
+    if (n % 3 === 1) dot.setAttribute('class', 'marked');
+    dot.style.transitionDelay = n * 2 + 'ms';
+    return dot;
+  });
+  const show = i => dots.forEach((dot, n) => { dot.style.transform = `translate(${numbers[i][n].map(v => v.toFixed(2) + 'px').join()})`; });
+  show(0);
+  setTimeout(show, 800, 1);
+  setTimeout(show, 1800, 2);
+}
+</script>
 <header>
 <h1><a href="./">Triplicates</a></h1>
 <p id="tagline">10 triplicates, 30 concepts, drawn with ninety-nine dots.</p>
