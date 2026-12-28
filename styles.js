@@ -39,6 +39,13 @@ bbbbbbbbbbb/b...###...b/b...###...b/b.........b/b#########b/b...###...b/b...#.#.
 ##.......##/##b.....b##/##bb...bb##/##.bb.bb.##/##..bbb..##/##...b...##/##.......##/##.......##/##.......##
 `.trim().split('\n').map(drawing => [...drawing.replaceAll('/', '')].map((c, n) => [6.25 + n % 11 * 8.75, 15 + Math.floor(n / 11) * 8.75, c]));
 
+// The countdown's 3, 2 and 1 as squares: the same ninety-nine, nine across and eleven down.
+const squareNumbers = () => `
+########./bbbbbbbb#/#######b#/......#b#/..#####b#/..bbbbbb#/..#####b#/......#b#/#######b#/bbbbbbbb#/########.
+########./bbbbbbbb#/#######b#/......#b#/.######b#/#bbbbbbb#/#b######./#b#....../#b#######/#bbbbbbbb/.########
+...###.../..##b#.../.#bbb#.../.###b#.../...#b#.../...#b#.../...#b#.../...#b#.../.###b###./.bbbbbbb./.#######.
+`.trim().split('\n').map(number => [...number.replaceAll('/', '')].map((c, n) => [6 + n % 9 * 11, 15 + Math.floor(n / 9) * 11, c]));
+
 // Engraving: solid things lit from the top left. A shape answers, for any point, how bright it is there (0 to 1),
 // or null outside it. A drawing is a list of shapes, the front ones first, each plain or in the accent colour.
 const engravedArt = () => {
@@ -76,6 +83,8 @@ const engravedArt = () => {
   const eye = lens(50, 50, 55, 32);
   const bird = (x, y, s = 1) => [...blue(ball(x, y, 4 * s)), ...plain(rod(x, y, x - 11 * s, y + 13 * s, 3.4 * s, 1.8), rod(x, y, x + 11 * s, y + 13 * s, 3.4 * s, 1.8))];
   const heap = [5, 4, 3, 1].flatMap((n, row) => Array.from({ length: n + 2 - (row === 3) }, (_, i) => ball(50 + (i - (n + 1 - (row === 3)) / 2) * 12.6, 90 - row * 9.4, 6.4))).reverse();
+  const join = (...shapes) => (x, y) => shapes.reduce((t, shape) => { const s = shape(x, y); return s === null ? t : max(t ?? 0, s); }, null);
+  const tube = number => [...blue(number(2.6)), ...plain(number(9.5))];   // with a stripe along it
   const M = [[10, 90], [10, 10], [30, 10], [50, 40], [70, 10], [90, 10], [90, 90], [70, 90], [70, 46], [50, 74], [30, 46], [30, 90]];
 
   return [
@@ -124,13 +133,17 @@ const engravedArt = () => {
     [...plain(ball(26, 50, 19)), ...blue(ball(74, 50, 19))],
     [...blue(ball(50, 27, 16)), ...plain(ball(27, 69, 16), ball(73, 69, 16))],
     [...blue(poly([[30, 10], [50, 40], [70, 10], [70, 46], [50, 74], [30, 46]], (x, y) => x < 50 ? .85 : .5)), ...plain(poly(M, x => (x < 50 ? x < 20 : x < 80) ? .95 : .55))],
+    // The countdown: 3, 2, 1
+    tube(w => join(ring(50, 39, 27, w, a => a > -2.75 && a < 1.7), rod(25, 28.7, 25.1, 28.7, w), ring(50, 97, 31, w, a => a > -1.7 && a < 2.75), rod(21.3, 108.8, 21.4, 108.8, w), rod(42, 66, 50, 66, w))),
+    tube(w => join(ring(50, 41, 30, w, a => a > -2.9 && a < .67), rod(20.9, 33.8, 21, 33.8, w), rod(73.7, 59.4, 20, 128, w), rod(20, 128, 82, 128, w))),
+    tube(w => join(rod(52, 12, 52, 128, w), rod(52, 12, 27, 34, w), rod(24, 128, 80, 128, w))),
   ];
 };
 // The brightness of a drawing along level lines, `gap` apart: a plain list and an accent one, 0 where there is nothing.
 // On a light page the ink is the shadow, not the light, so it is the other way round;
 // a negative number is a flat tint, the same on both.
-const engrave = (shapes, gap, light) => {
-  const rows = Math.floor(96 / gap), tones = [new Float32Array(rows * ACROSS), new Float32Array(rows * ACROSS)];
+const engrave = (shapes, gap, light, height = 96) => {
+  const rows = Math.floor(height / gap), tones = [new Float32Array(rows * ACROSS), new Float32Array(rows * ACROSS)];
   for (let r = 0; r < rows; r++) for (let c = 0; c < ACROSS; c++) {
     for (const [shape, marked] of shapes) {
       const tone = shape(1 + c / 2, 2 + (r + .5) * gap);
@@ -162,4 +175,24 @@ const engraved = (tones, gap, skip = 1) => {
     }
   }
   return d;
+};
+// Draws an engraving on two paths. Its lines swell and thin from what is there to what is asked for; with nothing asked for, they thin away.
+const etcher = (paths, gap) => {
+  let now, frame;
+  const lay = (tones, skip) => tones.forEach((t, m) => paths[m].setAttribute('d', engraved(t, gap, skip)));
+  return (to, atOnce) => {
+    if (!to && !now) return;
+    cancelAnimationFrame(frame);
+    const end = () => { now = to; if (to) lay(to); else paths.forEach(path => path.removeAttribute('d')); };
+    if (atOnce) return end();
+    const blank = new Float32Array((to || now)[0].length), from = now || [blank, blank], start = performance.now(), length = to ? 900 : 450;
+    const step = time => {
+      const k = Math.max(0, (time - start) / length), e = k * k * (3 - 2 * k);
+      if (k >= 1) return end();
+      now = from.map((f, m) => f.map((t, n) => t + ((to ? to[m][n] : 0) - t) * e));
+      lay(now, 2);
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  };
 };

@@ -25,6 +25,7 @@
     return el;
   };
 
+  const GAP = 1.9;   // between an engraving's lines
   // Three panels, whose 99 dots are kept and moved, never redrawn.
   const panels = [0, 1, 2].map(() => {
     const panel = make('article');
@@ -49,7 +50,7 @@
     words.append(term, subtitle, text);
     panel.append(svg, words);
     document.getElementById('triplicate').append(panel);
-    return { dots, lines, words, term, subtitle, text };
+    return { dots, etch: etcher(lines, GAP), words, term, subtitle, text };
   });
 
   const links = PAGES.map((t, i) => {
@@ -139,24 +140,6 @@
     cards.classList.add('changing');
     changing ??= setTimeout(() => { changing = undefined; words(); cards.classList.remove('changing'); }, 220);
   };
-  // An engraving's lines swell and thin from what is there to what is asked for; with nothing asked for, they thin away.
-  const GAP = 1.9;
-  const etch = (panel, to) => {
-    if (!to && !panel.tones) return;
-    cancelAnimationFrame(panel.frame);
-    const lay = (tones, skip) => tones.forEach((t, m) => panel.lines[m].setAttribute('d', engraved(t, GAP, skip)));
-    const end = () => { panel.tones = to; if (to) lay(to); else panel.lines.forEach(l => l.removeAttribute('d')); };
-    if (motion() === 'auto' || document.documentElement.classList.contains('loading')) return end();
-    const blank = new Float32Array((to || panel.tones)[0].length), from = panel.tones || [blank, blank], start = performance.now(), length = to ? 900 : 450;
-    const step = now => {
-      const k = Math.max(0, (now - start) / length), e = k * k * (3 - 2 * k);
-      if (k >= 1) return end();
-      panel.tones = from.map((f, m) => f.map((t, n) => t + ((to ? to[m][n] : 0) - t) * e));
-      lay(panel.tones, 2);
-      panel.frame = requestAnimationFrame(step);
-    };
-    panel.frame = requestAnimationFrame(step);
-  };
   const draw = () => panels.forEach((panel, k) => {
     const n = current * 3 + k, grid = art() === 'squares';
     (grid ? squares()[n] : figures[current][k]).forEach(([x, y, kind], d) => {
@@ -164,7 +147,7 @@
       dot.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${grid ? off ? .6 : 3.217 : 1})`;
       dot.setAttribute('class', off ? 'off' : (grid ? kind === 'b' : kind) ? 'marked' : '');
     });
-    etch(panel, art() === 'engraving' ? etching(n, GAP) : null);
+    panel.etch(art() === 'engraving' ? etching(n, GAP) : null, motion() === 'auto' || document.documentElement.classList.contains('loading'));
   });
   const show = (i, atOnce) => {
     if (i === current) return;

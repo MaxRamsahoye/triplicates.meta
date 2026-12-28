@@ -63,16 +63,16 @@ article { position: relative; display: flex; flex-direction: column; justify-con
 /* The dividing lines, halfway between the columns. */
 article + article::before { content: ""; position: absolute; top: var(--inset); bottom: var(--inset); left: calc(var(--gap) / -2); width: 1px; box-shadow: inset var(--hair) 0 var(--line); }
 article svg { flex: none; display: block; width: 62%; max-height: 27vh; margin: 0 auto var(--step); }
-article rect, #loader circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s, rx .6s, opacity .5s; }
-article rect { rx: 1.15px; }
+article rect, #loader rect { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s, rx .6s, opacity .5s; }
+article rect, #loader rect { rx: 1.15px; }
 .loading article rect { transition: none; }
-article rect.marked, #loader circle.marked { fill: var(--mark); }
+article rect.marked, #loader rect.marked { fill: var(--mark); }
 /* As squares, the same ninety-nine keep their places in a grid, and grow or shrink; as an engraving, lines take over from them. */
-[data-art="squares"] article rect { rx: 0px; }
-[data-art="squares"] article rect.off { opacity: .4; }
+[data-art="squares"] article rect, [data-art="squares"] #loader rect { rx: 0px; }
+[data-art="squares"] article rect.off, [data-art="squares"] #loader rect.off { opacity: .4; }
 [data-art="engraving"] article rect { opacity: 0; }
-article path { fill: var(--ink); transition: fill .6s; }
-article path.marked { fill: var(--mark); }
+article path, #loader path { fill: var(--ink); transition: fill .6s; }
+article path.marked, #loader path.marked { fill: var(--mark); }
 article div { transition: opacity .5s ease-out, transform .5s cubic-bezier(.2, .6, .2, 1); }
 article:nth-child(2) div { transition-delay: .07s; }
 article:nth-child(3) div { transition-delay: .14s; }
@@ -169,7 +169,7 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
 @media (prefers-color-scheme: dark) { #veil { background: #161f36; } }
 .leaving #veil { opacity: 1; visibility: visible; transition: opacity .45s ease-in-out; }
 
-/* The loading screen: the dots form a 3, a 2 and a 1, moving as they do in the drawings. */
+/* The loading screen: a 3, a 2 and a 1 in the chosen art style, changing as the drawings do. */
 #loader { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .loading #loader { opacity: 1; visibility: visible; animation: give-up 0s 6s forwards; }
 @keyframes give-up { to { opacity: 0; visibility: hidden; } }
