@@ -182,7 +182,7 @@ const ABOUT = {
     {
       term: "One",
       subtitle: "A framework is a single thought, held in more than one part.",
-      text: "Most of the ideas here are familiar on their own. Set beside two others, each says something that it could not say alone: complicated becomes clear next to simple and complex, and alignment makes sense only against catastrophe and dystopia. The aim each time is not three definitions but one picture, to be taken in at a glance and thought about for longer. Take one term away, and the other two lose their shape."
+      text: "Triplicates is a project by Max Ramsahoye. Most of its ideas are familiar on their own. Set beside two others, each says something that it could not say alone: complicated becomes clear next to simple and complex, and alignment makes sense only against catastrophe and dystopia. The aim each time is not three definitions but one picture, to be taken in at a glance and thought about for longer. Take one term away, and the other two lose their shape."
     },
     {
       term: "Three",

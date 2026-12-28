@@ -16,11 +16,11 @@
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 var(--font); }
 h1, h2, p { margin: 0; }
 
-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 40px; padding: 18px var(--gutter) 16px; border-bottom: 1px solid var(--line); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 28px; padding: 18px var(--gutter) 16px; border-bottom: 1px solid var(--line); }
 h1 { font-size: calc(36px * var(--size)); line-height: 1.05; font-weight: var(--heading); letter-spacing: calc(-.03em * var(--tight)); }
 header p { font-size: calc(19px * var(--size)); line-height: 1.35; }
 
-header p { margin-left: auto; }
+#credit { margin-left: auto; }
 #options { display: flex; align-self: center; gap: 4px; }
 #options button, #options a { padding: 7px; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
 #options svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -62,14 +62,19 @@ article p a:hover { color: var(--mark); }
   article svg { max-height: 12.5vh; }
   article p { line-height: 1.42; }
 }
+@media (max-width: 1180px) {
+  header { column-gap: 18px; }
+  header p { font-size: calc(16px * var(--size)); }
+}
 @media (max-width: 860px) {
   :root { --gap: 48px; }
   header { column-gap: 12px; }
   #options { margin-left: auto; }
-  header p { order: 1; flex-basis: 100%; margin: 0; }
+  header p { order: 1; }
 }
 @media (max-width: 560px) {
   h1 { font-size: 30px; }
+  header p { flex-basis: 100%; font-size: calc(15px * var(--size)); }
   article + article::before { inset: calc(var(--gap) / -2) calc(-1 * var(--gutter)) auto; border-left: 0; border-top: 1px solid var(--line); }
   #triplicate { grid-template-columns: minmax(0, 1fr); }
   h2 { font-size: calc(32px * var(--size)); }
