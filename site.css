@@ -64,7 +64,10 @@ article svg { flex: none; display: block; width: 62%; max-height: 27vh; margin: 
 article circle, #loader circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s; }
 .loading article circle { transition: none; }
 article circle.marked, #loader circle.marked { fill: var(--mark); }
-article div { padding: 0; }
+article div { transition: opacity .5s ease-out, transform .5s cubic-bezier(.2, .6, .2, 1); }
+article:nth-child(2) div { transition-delay: .07s; }
+article:nth-child(3) div { transition-delay: .14s; }
+.changing article div { opacity: 0; transform: translateY(5px); transition: opacity .18s ease-in, transform 0s .18s; }
 h2 { font-size: calc(clamp(24px, 3.1vw, 48px) * var(--size)); line-height: 1.05; font-weight: var(--heading); letter-spacing: calc(-.035em * var(--tight)); }
 article p { margin-top: var(--step); max-width: 34em; font-size: calc(clamp(16px, 1.17vw, 18.7px) * var(--size)); line-height: 1.5; }
 article .subtitle { margin-top: calc(var(--step) * .8); font-size: calc(clamp(20px, 1.6vw, 26px) * var(--size)); font-weight: 500; line-height: 1.3; }
@@ -108,7 +111,7 @@ p a:hover { color: var(--mark); }
 #previous, #next { flex: 0 0 52px; }
 #here { flex: 1; padding: 6px 4px; font-size: calc(15px * var(--size)); font-weight: 500; line-height: 1.25; text-align: center; text-wrap: balance; }
 #bar a:focus-visible { outline: 3px solid var(--mark); outline-offset: -3px; }
-#all a { flex: 1 0 auto; padding: 20px 8px; color: inherit; font-size: calc(clamp(16px, 1.15vw, 18px) * var(--size)); font-weight: 500; line-height: 1.3; text-decoration: none; }
+#all a { flex: 1 0 auto; padding: 20px 8px; color: inherit; font-size: calc(clamp(16px, 1.15vw, 18px) * var(--size)); font-weight: 500; line-height: 1.3; text-decoration: none; transition: background-color .35s, color .35s; }
 /* With the menu band on, each box is a shade further on than the one to its left. */
 :is([data-band="menu"], [data-band="both"]):where(:not([data-menu="clear"])) #all a { background: color-mix(in srgb, var(--last) calc(var(--step-along) * 100%), var(--first)); }
 /* The band in pale tints of the accent colour. */
@@ -147,6 +150,11 @@ header { view-transition-name: header; }
 @keyframes away { to { opacity: 0; } }
 @keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
 body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
+
+/* On the way to the map, the page fades into that site's background. */
+#veil { position: fixed; inset: 0; z-index: 8; background: #fffff8; opacity: 0; visibility: hidden; }
+@media (prefers-color-scheme: dark) { #veil { background: #161f36; } }
+.leaving #veil { opacity: 1; visibility: visible; transition: opacity .45s ease-in-out; }
 
 /* The loading screen: the dots form a 3, a 2 and a 1, moving as they do in the drawings. */
 #loader { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
@@ -229,4 +237,4 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
   article .subtitle { font-size: calc(22px * var(--size)); }
 }
 @media (max-width: 389px) { #options { --cell: 36px; } }
-@media (prefers-reduced-motion: reduce) { html:not(.loading) #tagline { animation-duration: .01s; } #arrow, #loader svg { animation: none; } article circle, #tray, #options .swatch, #all, #loader { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.loading) #tagline { animation-duration: .01s; } #arrow, #loader svg { animation: none; } article circle, article div, #tray, #options .swatch, #all, #all a, #loader { transition: none; } }

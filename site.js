@@ -94,10 +94,19 @@
   };
   // The same triplicate's entry on civilisationtheory.map: its address there is the same but for one. About goes to the list of them.
   const MAP = 'https://maxramsahoye.github.io/civilisationtheory.map/#', ELSEWHERE = { 'first-order-second-order-third-order': 'first-second-third-order-perspectives' };
-  const show = i => {
+  // The words fade out, change, and fade in, while the dots move. Pressed quickly, the last entry asked for is the one written.
+  const cards = document.getElementById('triplicate');
+  let changing;
+  const words = () => panels.forEach((panel, k) => write(panel, PAGES[current][k]));
+  const change = () => {
+    cards.classList.add('changing');
+    changing ??= setTimeout(() => { changing = undefined; words(); cards.classList.remove('changing'); }, 220);
+  };
+  const show = (i, atOnce) => {
     if (i === current) return;
+    const first = current < 0;
     current = i;
-    panels.forEach((panel, k) => write(panel, PAGES[i][k]));
+    if (first || atOnce || motion() === 'auto') words(); else change();
     panels.forEach((panel, k) => {
       figures[i][k].forEach(([x, y, marked], n) => {
         panel.dots[n].style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
@@ -122,7 +131,7 @@
   const route = () => {
     const menu = location.hash === '#menu', was = document.body.classList.contains('listing'), i = slugs.indexOf(location.hash.slice(1));
     document.body.classList.toggle('listing', menu);
-    if (!menu || current < 0) show(i < 0 ? LAST : i);
+    if (!menu || current < 0) show(i < 0 ? LAST : i, was);
     if (was && !menu) settle();
     // On the menu page the same icon closes it, going back to the triplicate that was open.
     const burger = document.getElementById('burger');
@@ -145,7 +154,7 @@
     }
     route();
     if (listing) return;
-    const cards = document.getElementById('triplicate'), { top, height } = cards.getBoundingClientRect();
+    const { top, height } = cards.getBoundingClientRect();
     if (top < -height / 4) cards.scrollIntoView({ behavior: motion() });
   };
   addEventListener('keydown', e => {
@@ -174,6 +183,25 @@
     if (!document.body.classList.contains('listing')) show(i); // at once, so that quick presses each count
   });
   if (location.hash === '#about') history.replaceState(null, '', HOME);   // its old address
+
+  // Leaving for the map: this page fades into the colour of that one, which follows the system's setting. The map
+  // is fetched as soon as the pointer or the keyboard reaches the icon, so that there is little left to wait for.
+  const map = document.getElementById('map');
+  const fetchMap = () => {
+    if (document.querySelector('link[rel="prefetch"]')) return;
+    const link = make('link');
+    link.rel = 'prefetch';
+    link.href = MAP.slice(0, -1);
+    document.head.append(link);
+  };
+  ['pointerenter', 'focus', 'touchstart'].forEach(type => map.addEventListener(type, fetchMap, { passive: true }));
+  map.addEventListener('click', e => {
+    if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || motion() === 'auto') return;
+    e.preventDefault();
+    document.documentElement.classList.add('leaving');
+    setTimeout(() => { location.href = map.href; }, 450);
+  });
+  addEventListener('pageshow', () => document.documentElement.classList.remove('leaving'));   // on coming back
 
   // Side by side, the cards keep the height of the longest entry, so that the list below stays put.
   let width = 0;
