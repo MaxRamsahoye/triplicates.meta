@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lines="off" data-band="menu" data-accent="orange" data-font="serif">
+<html lang="en" data-theme="dark" data-lines="off" data-band="menu" data-menu="plain" data-accent="blue" data-font="serif">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,11 +8,11 @@
 <meta property="og:title" content="Triplicates">
 <meta property="og:description" content="Ten sets of three concepts that form one framework, all drawn with the same ninety-nine points.">
 <meta name="author" content="Max Ramsahoye">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-blue.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 <script>
 // The reader's own choices, applied before anything is drawn.
-for (const k of ['theme', 'lines', 'band', 'accent', 'font']) try { const v = localStorage.getItem('triplicates-' + k); if (v) document.documentElement.dataset[k] = v; } catch {}
+for (const k of ['theme', 'lines', 'band', 'menu', 'accent', 'font']) try { const v = localStorage.getItem('triplicates-' + k); if (v) document.documentElement.dataset[k] = v; } catch {}
 </script>
 </head>
 <body>
@@ -27,6 +27,7 @@ for (const k of ['theme', 'lines', 'band', 'accent', 'font']) try { const v = lo
 <button type="button" data-option="font" data-on="serif" data-off="sans" aria-label="Serif font" title="Serif or sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M5 8.5V5h14v3.5M12 5v14M9 19h6"/><path class="off" d="M5 5h14M12 5v14"/></svg></button>
 <button type="button" data-option="lines" data-on="on" data-off="off" aria-label="Dividing lines" title="Dividing lines"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M3 5h18M3 19h18M9 5v14M15 5v14"/><path class="off faint" d="M3 5h18M3 19h18M9 5v14M15 5v14"/></svg></button>
 <button type="button" data-option="band" data-cycle="menu both header none" aria-label="Band colour" title="Band colour: menu, both, header or none"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="head" fill="currentColor" d="M4 4h16v4.5H4Z"/><path class="foot" fill="currentColor" d="M4 15.5h16V20H4Z"/><path d="M4 4h16v16H4Z"/></svg></button>
+<button type="button" data-option="menu" data-on="accent" data-off="plain" aria-label="Coloured menu" title="Menu band: plain or coloured"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on swatch" d="M3 8h18v8H3Z"/><path class="off" d="M3 8h18v8H3Z"/></svg></button>
 <button type="button" data-option="accent" data-on="blue" data-off="orange" aria-label="Blue" title="Orange or blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="swatch" d="M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg></button>
 </div></div>
 </div>

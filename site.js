@@ -48,6 +48,11 @@
   const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
   let current = -1;
+  // Where the menu scrolls sideways, the current item is kept in view.
+  const centre = behavior => {
+    const menu = document.getElementById('all'), item = links[current];
+    menu.scrollTo({ left: item.offsetLeft - (menu.clientWidth - item.offsetWidth) / 2, behavior });
+  };
   const show = i => {
     if (i === current) return;
     current = i;
@@ -60,8 +65,7 @@
     });
     links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     document.getElementById('info').setAttribute('aria-current', i === LAST);
-    const menu = document.getElementById('all'), item = links[i];   // (kept in view where the menu scrolls)
-    menu.scrollTo({ left: item.offsetLeft - (menu.clientWidth - item.offsetWidth) / 2, behavior: motion() });
+    centre(motion());
     document.title = i === LAST ? 'Triplicates' : PAGES[i].map(p => p.term).join(', ') + ' | Triplicates';
   };
 
@@ -114,25 +118,39 @@
     });
     panels.forEach(p => { p.words.style.minHeight = tallest + 'px'; });
   };
-  level();
-  document.fonts.ready.then(level);
+  const settle = () => { level(); centre('auto'); };
+  settle();
+  document.fonts.ready.then(settle);
   // Each option is on or off, or goes round a list of settings; the choice is kept for the next visit.
-  const root = document.documentElement;
-  document.querySelectorAll('#options [data-option]').forEach(button => {
-    const { option, on, off, cycle } = button.dataset, all = cycle ? cycle.split(' ') : [on, off];
-    const mark = () => {
-      if (cycle) button.setAttribute('aria-label', 'Band colour: ' + root.dataset[option]);
-      else button.setAttribute('aria-pressed', root.dataset[option] === on);
-    };
-    mark();
-    button.addEventListener('click', () => {
-      root.dataset[option] = all[(all.indexOf(root.dataset[option]) + 1) % all.length];
-      try { localStorage.setItem('triplicates-' + option, root.dataset[option]); } catch {}
-      mark();
-      if (option === 'font') { level(); document.fonts.ready.then(level); }
+  const root = document.documentElement, buttons = [...document.querySelectorAll('#options [data-option]')];
+  const refresh = () => {
+    buttons.forEach(button => {
+      const { option, on, cycle } = button.dataset, value = root.dataset[option];
+      if (cycle) button.setAttribute('aria-label', 'Band colour: ' + value);
+      else button.setAttribute('aria-pressed', value === on);
     });
-  });
-  // The font, lines, band and colour icons tuck themselves away after a second, and come back on hover, focus or a tap on the dots.
+    const icon = document.querySelector('link[rel="icon"]'), file = root.dataset.accent === 'blue' ? 'icon-blue.svg' : 'icon.svg';
+    if (icon.getAttribute('href') !== file) icon.setAttribute('href', file);
+  };
+  const set = (option, value) => {
+    root.dataset[option] = value;
+    try { localStorage.setItem('triplicates-' + option, value); } catch {}
+  };
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const { option, on, off, cycle } = button.dataset, values = cycle ? cycle.split(' ') : [on, off];
+    const { band } = root.dataset;
+    if (option === 'menu' && (band === 'header' || band === 'none')) {   // a coloured menu needs its band
+      set('band', band === 'header' ? 'both' : 'menu');
+      set('menu', 'accent');
+    } else {
+      set(option, values[(values.indexOf(root.dataset[option]) + 1) % values.length]);
+    }
+    refresh();
+    if (option === 'font') { settle(); document.fonts.ready.then(settle); }
+  }));
+  refresh();
+
+  // The icons to the left of the dots tuck themselves away after a second, and come back on hover, focus or a tap on the dots.
   const fold = document.getElementById('fold'), more = document.getElementById('more');
   const mouse = matchMedia('(hover: hover)');
   let timer;
