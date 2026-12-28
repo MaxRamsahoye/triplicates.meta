@@ -268,6 +268,10 @@
   foot.addEventListener('click', () => { if (!mouse.matches) showMenu(4000); });
   // A click leaves nothing focused; otherwise the next key pressed would hold the menu or the options open.
   [fold, foot].forEach(part => part.addEventListener('click', e => { if (e.detail) e.target.closest('a, button')?.blur(); }));
+  // Changing a setting brings the menu back for a moment, to show what it does there. (The accent only shows on a coloured menu.)
+  buttons.forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.option !== 'accent' || root.dataset.menu === 'accent') showMenu(2000);
+  }));
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.body.classList.contains('listing')) document.getElementById('burger').click();
   });
@@ -286,7 +290,6 @@
     if (!button) return;
     button.click();
     if (fold.contains(button)) { open(true); closeIn(1000); }   // so that the change can be seen
-    if (/band|menu|accent/.test(button.dataset.option)) showMenu(2000);
   });
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }
