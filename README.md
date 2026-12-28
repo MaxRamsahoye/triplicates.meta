@@ -12,4 +12,4 @@ It is a static site with no build step: open `index.html`, or serve the folder f
 
 Each triplicate has its own link, such as `#simple-complicated-complex`. The left and right arrow keys move between them.
 
-The buttons at the top right switch the dark theme, the dividing lines and the serif font. The defaults (light, no lines, serif) are set on the `<html>` tag in `index.html`.
+The buttons at the top right switch the dark theme, the dividing lines and the serif font. The defaults (dark, no lines, serif) are set on the `<html>` tag in `index.html`.
