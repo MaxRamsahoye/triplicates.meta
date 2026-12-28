@@ -78,7 +78,12 @@
     if (i === current) return;
     current = i;
     panels.forEach((panel, k) => write(panel, PAGES[i][k]));
-    draw();
+    panels.forEach((panel, k) => {
+      figures[i][k].forEach(([x, y, marked], n) => {
+        panel.dots[n].style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+        panel.dots[n].classList.toggle('marked', !!marked);
+      });
+    });
     [links, entries].forEach(list => list.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     const n = PAGES.length, href = k => links[(k + n) % n].getAttribute('href');
     document.getElementById('previous').href = href(i - 1);
@@ -86,17 +91,6 @@
     document.getElementById('here').textContent = [...links[i].children].map(name => name.textContent).join(', ');
     centre(motion());
   };
-  // The dots wait for the loading screen to go before they move into place.
-  const draw = () => {
-    if (document.documentElement.classList.contains('loading')) return;
-    panels.forEach((panel, k) => {
-      figures[current][k].forEach(([x, y, marked], n) => {
-        panel.dots[n].style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
-        panel.dots[n].classList.toggle('marked', !!marked);
-      });
-    });
-  };
-
   const route = () => {
     const menu = location.hash === '#menu', was = document.body.classList.contains('listing'), i = slugs.indexOf(location.hash.slice(1));
     document.body.classList.toggle('listing', menu);
@@ -192,7 +186,7 @@
   }));
   refresh();
 
-  // The display options tuck themselves into the palette after a second, and come back on hover, focus or a tap on it.
+  // The display options tuck themselves into the palette after two seconds, and come back on hover, focus or a tap on it.
   const fold = document.getElementById('fold'), more = document.getElementById('more');
   const mouse = matchMedia('(hover: hover)');
   let timer;
@@ -209,17 +203,17 @@
     }, ms);
   };
   fold.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(true); });
-  fold.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeIn(1000); });
+  fold.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeIn(2000); });
   fold.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) open(true); });
-  fold.addEventListener('focusout', () => closeIn(1000));
+  fold.addEventListener('focusout', () => closeIn(2000));
   fold.addEventListener('click', e => {
     if (mouse.matches) return;
     const shut = more.contains(e.target) && !fold.classList.contains('closed');
     open(!shut);
-    if (!shut) closeIn(4000);   // a finger needs a little longer
+    if (!shut) closeIn(8000);   // a finger needs a little longer
   });
 
-  // The menu fades after two seconds, and comes back on hover, focus or a tap.
+  // The menu fades after four seconds, and comes back on hover, focus or a tap.
   const foot = document.getElementById('foot');
   let footTimer;
   const showMenu = ms => {
@@ -231,10 +225,10 @@
     }, ms);
   };
   foot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showMenu(); });
-  foot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showMenu(2000); });
+  foot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showMenu(4000); });
   foot.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) showMenu(); });
-  foot.addEventListener('focusout', () => showMenu(2000));
-  foot.addEventListener('click', () => { if (!mouse.matches) showMenu(4000); });
+  foot.addEventListener('focusout', () => showMenu(4000));
+  foot.addEventListener('click', () => { if (!mouse.matches) showMenu(8000); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.body.classList.contains('listing')) document.getElementById('burger').click();
   });
@@ -244,9 +238,8 @@
   if (matchMedia('(max-width: 680px)').matches) open(false);   // on a phone the options drop down only when asked for
   Promise.all([wait(motion() === 'auto' ? 0 : 1500), Promise.race([document.fonts.ready, wait(4000)])]).then(() => {
     root.classList.remove('loading');
-    draw();
-    closeIn(1000);
-    showMenu(2000);
+    closeIn(2000);
+    showMenu(4000);
   });
 
   // Each option has a letter, shown when the pointer rests on its icon.
@@ -255,8 +248,8 @@
     const button = buttons.find(b => b.getAttribute('aria-keyshortcuts') === e.key.toUpperCase());
     if (!button) return;
     button.click();
-    if (fold.contains(button)) { open(true); closeIn(1000); }   // so that the change can be seen
-    if (/band|menu|accent/.test(button.dataset.option)) showMenu(2000);
+    if (fold.contains(button)) { open(true); closeIn(2000); }   // so that the change can be seen
+    if (/band|menu|accent/.test(button.dataset.option)) showMenu(4000);
   });
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }
