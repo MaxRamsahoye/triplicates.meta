@@ -61,7 +61,7 @@ function drawFigures() {
     [[...whole, ...parts],
      seq(99, k => { const a = .97 + (k % 11) / 10 * 1.2, q = 5 + 9.2 * Math.floor(k / 11); return [50 + q * Math.cos(a), 12 + q * Math.sin(a), k < 11 ? 1 : 0]; }),
      [...sp, ...sp.slice(0, 18)]],
-    // About: one whole of ninety-nine, three of thirty-three, ninety-nine of one.
-    [disc(50, 50, 17, 99, 1), [...disc(50, 26, 13, 33, 1), ...disc(26, 68, 13, 33), ...disc(74, 68, 13, 33)], disc(50, 50, 44, 99).map((p, k) => k ? p : [p[0], p[1], 1])]
+// About: the same points as one, as two and as three, the latest in orange.
+    [disc(50, 50, 24, 99, 1), [...disc(29, 50, 17, 49), ...disc(71, 50, 17, 50, 1)], [...disc(28, 67, 14, 33), ...disc(72, 67, 14, 33), ...disc(50, 29, 14, 33, 1)]]
   ];
 }

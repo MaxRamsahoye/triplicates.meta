@@ -181,20 +181,20 @@ const ABOUT = {
   parts: [
     {
       term: "One",
-      subtitle: "A framework is a single thought, held in more than one part.",
-      text: "Triplicates is a project by Max Ramsahoye. Most of its ideas are familiar on their own. Set beside two others, each says something that it could not say alone: complicated becomes clear next to simple and complex, and alignment makes sense only against catastrophe and dystopia. The aim each time is not three definitions but one picture, to be taken in at a glance and thought about for longer. Take one term away, and the other two lose their shape.",
+      subtitle: "One framework, held in three concepts.",
+      text: "Triplicates is a project by Max Ramsahoye. In ordinary use, a triplicate is one of three identical copies, like a form filled in three times. Here the word is turned around: the three are different concepts, and what they share is the framework they form. None of them contains the whole, and each is defined partly by the other two. Complicated is clearest beside simple and complex. Take one away, and the others lose their shape.",
       link: { text: "Max Ramsahoye", href: "https://maxramsahoye.github.io/max/" }
     },
     {
-      term: "Three",
-      subtitle: "One is a statement, two is an argument, and three is a pattern.",
-      text: "Two terms tend to harden into a choice between sides. A third can open the choice up, by joining them, passing beyond them or showing what both had left out. The ten triplicates do this in different ways: some are stages, some are layers, and some are rival answers to one question. Each has a fuller entry on the Civilisation Theory Map.",
-      link: { text: "Each has a fuller entry on the Civilisation Theory Map.", href: "https://maxramsahoye.github.io/civilisationtheory.map/#triplicates" }
+      term: "Two",
+      subtitle: "Two ways of telling: in words and in points.",
+      text: "The site is a small collection of these frameworks. Each concept is told twice: once in words, condensed from the Civilisation Theory Map, and once as a drawing. Every drawing is made from the same points, which move from one shape into the next, because a framework does something similar: it takes what is already there and arranges it so that a pattern shows. The words are there to be argued with, and the drawings to be remembered.",
+      link: { text: "Civilisation Theory Map", href: "https://maxramsahoye.github.io/civilisationtheory.map/#triplicates" }
     },
     {
-      term: "Ninety-Nine",
-      subtitle: "The same points draw everything. Only the arrangement changes.",
-      text: "Ninety-nine dots are enough for a temple, a tree or a pair of gears. As you move from one triplicate to the next, none is added and none is taken away; they only find new places. Orange picks out where to look first. Ninety-nine divides by three, and by three again, and stops one short of a hundred. The missing point is the one you are looking from."
+      term: "Three",
+      subtitle: "Three is where a choice becomes a pattern.",
+      text: "Two concepts tend to harden into a choice between sides. A third can open the choice up, by joining them, passing beyond them or showing what both had left out. That is the purpose of the site: to offer frameworks small enough to hold in mind and large enough to think with. Some are stages, some are layers, and some are rival answers to one question. When you next meet a pair of opposites, look for the third."
     }
   ]
 };
