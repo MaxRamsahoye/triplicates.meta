@@ -92,6 +92,8 @@
     const menu = document.getElementById('all'), item = links[current];
     menu.scrollTo({ left: item.offsetLeft - (menu.clientWidth - item.offsetWidth) / 2, behavior });
   };
+  // The same triplicate's entry on civilisationtheory.map: its address there is the same but for one. About goes to the list of them.
+  const MAP = 'https://maxramsahoye.github.io/civilisationtheory.map/#', ELSEWHERE = { 'first-order-second-order-third-order': 'first-second-third-order-perspectives' };
   const show = i => {
     if (i === current) return;
     current = i;
@@ -107,6 +109,10 @@
     document.getElementById('previous').href = href(i - 1);
     document.getElementById('next').href = href(i + 1);
     document.getElementById('here').textContent = [...links[i].children].map(name => name.textContent).join(', ');
+    const map = document.getElementById('map');
+    map.href = MAP + (i === LAST ? 'triplicates' : ELSEWHERE[slugs[i]] || slugs[i]);
+    map.title = (i === LAST ? 'Triplicates' : PAGES[i].map(p => p.term).join(', ')) + ' on the Civilisation Theory Map';
+    map.setAttribute('aria-label', map.title);
     centre(motion());
   };
   const route = () => {
