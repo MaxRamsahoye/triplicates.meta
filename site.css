@@ -142,7 +142,7 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
 #loader { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .loading #loader { opacity: 1; visibility: visible; animation: give-up 0s 6s forwards; }
 @keyframes give-up { to { opacity: 0; visibility: hidden; } }
-#loader svg { height: 160px; overflow: visible; animation: appear .3s both; }
+#loader svg { height: 110px; overflow: visible; animation: appear .3s both; }
 @keyframes appear { from { opacity: 0; } }
 
 /* The number in the corner of each box, which is also its key. */

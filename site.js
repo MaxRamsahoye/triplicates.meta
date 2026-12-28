@@ -223,7 +223,7 @@
   }));
   refresh();
 
-  // The display options tuck themselves into the palette after a second, and come back on hover, focus or a tap on it.
+  // The display options are tucked into the palette. They come out on hover, focus or a tap on it, and go back after a second.
   const fold = document.getElementById('fold'), more = document.getElementById('more');
   const mouse = matchMedia('(hover: hover)');
   let timer;
@@ -274,10 +274,8 @@
 
   // The loading screen stays for its three-second countdown, and until the fonts are in (four seconds at most).
   const wait = ms => new Promise(done => setTimeout(done, ms));
-  if (matchMedia('(max-width: 680px)').matches) open(false);   // on a phone the options drop down only when asked for
   Promise.all([wait(motion() === 'auto' ? 0 : 3000), Promise.race([document.fonts.ready, wait(4000)])]).then(() => {
     root.classList.remove('loading');
-    closeIn(1000);
     showMenu(4000);
   });
 
