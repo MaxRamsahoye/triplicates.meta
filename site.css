@@ -112,15 +112,20 @@ p a:hover { color: var(--mark); }
 #index span { display: block; }
 body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
 
-/* The loading screen: one dot, then two, then three. */
-#loader { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+/* The loading screen: a second each for one dot, two and three, while the number counts down. */
+#loader { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 36px; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .loading #loader { opacity: 1; visibility: visible; animation: give-up 0s 6s forwards; }
 @keyframes give-up { to { opacity: 0; visibility: hidden; } }
 #loader svg { width: 84px; overflow: visible; }
 #loader circle { fill: var(--ink); animation: part .45s cubic-bezier(.5, 0, .15, 1) both; }
 #loader .marked { fill: var(--mark); animation-name: appear; }
-#loader circle:nth-child(2) { animation-delay: .4s; }
-#loader circle:nth-child(3) { --from: -16px; --down: 0px; animation-delay: .8s; }
+#loader circle:nth-child(2) { animation-delay: 1s; }
+#loader circle:nth-child(3) { --from: -16px; --down: 0px; animation-delay: 2s; }
+#loader p { display: grid; font-size: calc(44px * var(--size)); line-height: 1; font-weight: var(--heading); font-variant-numeric: lining-nums; }
+#loader span { grid-area: 1 / 1; text-align: center; animation: count 1s both; }
+#loader span:nth-child(2) { animation-delay: 1s; }
+#loader span:nth-child(3) { animation-name: appear; animation-duration: .15s; animation-delay: 2s; }
+@keyframes count { from { opacity: 0; } 15%, 99% { opacity: 1; } to { opacity: 0; } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes part { from { opacity: 0; transform: translate(var(--from, 8px), var(--down, -14px)); } 1% { opacity: 1; } }
 
@@ -178,4 +183,4 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
   article .subtitle { font-size: calc(22px * var(--size)); }
 }
 @media (max-width: 389px) { #options { --cell: 36px; } }
-@media (prefers-reduced-motion: reduce) { html:not(.loading) #tagline { animation-duration: .01s; } #arrow, #loader circle { animation: none; } article circle, #tray, #options .swatch, #all, #loader { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.loading) #tagline { animation-duration: .01s; } #arrow, #loader circle { animation: none; } #loader p { display: none; } article circle, #tray, #options .swatch, #all, #loader { transition: none; } }

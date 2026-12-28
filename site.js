@@ -233,10 +233,10 @@
     if (e.key === 'Escape' && document.body.classList.contains('listing')) document.getElementById('burger').click();
   });
 
-  // The loading screen stays for its short animation, and until the fonts are in (four seconds at most).
+  // The loading screen stays for its three-second countdown, and until the fonts are in (four seconds at most).
   const wait = ms => new Promise(done => setTimeout(done, ms));
   if (matchMedia('(max-width: 680px)').matches) open(false);   // on a phone the options drop down only when asked for
-  Promise.all([wait(motion() === 'auto' ? 0 : 1500), Promise.race([document.fonts.ready, wait(4000)])]).then(() => {
+  Promise.all([wait(motion() === 'auto' ? 0 : 3000), Promise.race([document.fonts.ready, wait(4000)])]).then(() => {
     root.classList.remove('loading');
     closeIn(2000);
     showMenu(4000);
