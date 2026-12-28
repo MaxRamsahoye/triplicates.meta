@@ -132,7 +132,7 @@
       if (option === 'font') { level(); document.fonts.ready.then(level); }
     });
   });
-  // The font, lines and band icons tuck themselves away after a second, and come back on hover, focus or a tap on the dots.
+  // The font, lines, band and colour icons tuck themselves away after a second, and come back on hover, focus or a tap on the dots.
   const fold = document.getElementById('fold'), more = document.getElementById('more');
   const mouse = matchMedia('(hover: hover)');
   let timer;

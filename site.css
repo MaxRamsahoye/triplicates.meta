@@ -7,9 +7,11 @@
 @font-face { font-family: "ET Bembo"; src: url(fonts/et-book-roman.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "ET Bembo"; src: url(fonts/et-book-semi-bold.woff2) format("woff2"); font-weight: 500 700; font-display: swap; }
 :root { --ink: #111; --paper: #fff; --band: #f3f3f3; --first: #fafafa; --last: #dadada; --mark: #e84a00; --tint: #ffe3d6; --gutter: clamp(16px, 2.2vw, 28px); --space: clamp(20px, 3.5vh, 40px); --step: clamp(16px, 2.6vh, 30px); --gap: clamp(56px, 7vw, 124px); }
-/* The four display options, set on <html>: theme, lines, band and font. */
+/* The five display options, set on <html>: theme, lines, band, accent and font. */
 :root { color-scheme: light; --line: transparent; --font: "Inter Tight", Arial, sans-serif; --heading: 600; --tight: 1; --size: 1; }
 [data-theme="dark"] { color-scheme: dark; --ink: #f1efea; --paper: #131313; --band: #0a0a0a; --first: #000; --last: #242424; --mark: #ff6a2b; --tint: #47210f; }
+[data-accent="blue"] { --mark: #1f5fe0; --tint: #dce7ff; }
+[data-theme="dark"][data-accent="blue"] { --mark: #4f9dff; --tint: #12305a; }
 [data-lines="on"] { --line: var(--ink); }
 [data-band="menu"] header, [data-band="header"] #all, [data-band="none"] :is(header, #all) { --band: var(--paper); }
 [data-font="serif"] { --font: "ET Bembo", Palatino, "Palatino Linotype", Georgia, serif; --heading: 400; --tight: .3; --size: 1.05; }
@@ -29,14 +31,15 @@ header p { font-size: calc(19px * var(--size)); line-height: 1.35; }
 #fold { display: flex; }
 /* The icons in the tray slide into the three dots, which stay where they are. */
 #more { order: 1; }
-#tray { overflow: hidden; width: calc(3 * var(--cell)); transition: width .4s cubic-bezier(.5, 0, .15, 1), opacity .3s, visibility 0s; }
-#tray div { display: flex; width: calc(3 * var(--cell)); }
+#tray { overflow: hidden; width: calc(4 * var(--cell)); transition: width .4s cubic-bezier(.5, 0, .15, 1), opacity .3s, visibility 0s; }
+#tray div { display: flex; width: calc(4 * var(--cell)); }
 #fold.closed #tray { width: 0; opacity: 0; visibility: hidden; transition-delay: 0s, .1s, .4s; }
 #options button, #options a { flex: none; display: grid; place-items: center; width: var(--cell); height: var(--cell); padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
 #options svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* Each icon shows the present setting: moon or sun, lines or none, which bands, T with serifs or without. */
 #options [aria-pressed="true"] .off, #options [aria-pressed="false"] .on { display: none; }
 [data-band="menu"] .head, [data-band="header"] .foot, [data-band="none"] :is(.head, .foot) { display: none; }
+#options .swatch { fill: var(--mark); stroke: var(--mark); transition: fill .6s, stroke .6s; }
 #options .faint { opacity: .45; }
 #options button:hover, #options a:hover { background: var(--tint); }
 #options button:focus-visible, #options a:focus-visible { outline: 3px solid var(--mark); outline-offset: -1px; }
@@ -98,6 +101,7 @@ p a:hover { color: var(--mark); }
   :root { --gap: 48px; }
 }
 @media (max-width: 560px) {
+  header { column-gap: 8px; }
   article svg { width: 54%; }
   h1 { font-size: 30px; }
   #options { --cell: 29px; }
@@ -109,4 +113,5 @@ p a:hover { color: var(--mark); }
   article p { font-size: calc(18.5px * var(--size)); }
   article .subtitle { font-size: calc(22px * var(--size)); }
 }
-@media (prefers-reduced-motion: reduce) { article circle, #tray { transition: none; } }
+@media (max-width: 389px) { #options { --cell: 25px; } }
+@media (prefers-reduced-motion: reduce) { article circle, #tray, #options .swatch { transition: none; } }
