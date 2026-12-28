@@ -15,7 +15,7 @@
 /* The lines are half a pixel wide where the screen can show it (borders would be rounded up). */
 :root { --hair: 1px; }
 @media (min-resolution: 1.5dppx) { :root { --hair: .5px; } }
-[data-lines="on"] { --line: color-mix(in srgb, var(--ink) 28%, transparent); }
+:is([data-lines="on"], [data-lines="short"]) { --line: color-mix(in srgb, var(--ink) 28%, transparent); }
 [data-band="menu"] header, [data-menu="clear"] #foot, [data-band="header"] #foot, [data-band="none"] :is(header, #foot) { --band: var(--paper); }
 [data-font="serif"] { --font: "ET Bembo", Palatino, "Palatino Linotype", Georgia, serif; --heading: 400; --tight: .3; --size: 1.05; }
 * { box-sizing: border-box; min-width: 0; }
@@ -45,6 +45,7 @@ html:not(.loading) #tagline { animation: leave .7s 2s ease-in both; }
 /* Each icon shows the present setting: moon or sun, lines or none, which bands, T with serifs or without. */
 #options [aria-pressed="true"] .off, #options [aria-pressed="false"] .on { display: none; }
 [data-band="menu"] .head, [data-band="header"] .foot, [data-band="none"] :is(.head, .foot) { display: none; }
+[data-lines="off"] :is(.line-on, .line-short), [data-lines="on"] :is(.line-off, .line-short), [data-lines="short"] :is(.line-off, .line-on) { display: none; }
 [data-menu="accent"] :is(.as-plain, .as-clear), [data-menu="plain"] :is(.as-accent, .as-clear), [data-menu="clear"] :is(.as-accent, .as-plain) { display: none; }
 #options .as-plain { opacity: .45; }
 #options .swatch { fill: var(--mark); stroke: var(--mark); transition: fill .6s, stroke .6s; }
@@ -58,7 +59,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 #triplicate { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); width: min(100% - 2 * (var(--gutter) + var(--rail)), 1480px); margin: 0 auto; }
 article { position: relative; display: flex; flex-direction: column; justify-content: center; padding: var(--space) 0; }
 /* The dividing lines, halfway between the columns. */
-article + article::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); width: 1px; box-shadow: inset var(--hair) 0 var(--line); }
+article + article::before { content: ""; position: absolute; top: var(--inset); bottom: var(--inset); left: calc(var(--gap) / -2); width: 1px; box-shadow: inset var(--hair) 0 var(--line); }
 article svg { flex: none; display: block; width: 62%; max-height: 27vh; margin: 0 auto var(--step); }
 article circle, #loader circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s; }
 .loading article circle { transition: none; }
@@ -147,6 +148,16 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
 #loader svg { height: 110px; overflow: visible; animation: appear .3s both; }
 @keyframes appear { from { opacity: 0; } }
 
+/* Separate lines: shorter, and stopping before they meet one another or the edges of the screen. */
+:root { --inset: 0px; }
+[data-lines="short"] { --inset: 30px; }
+[data-lines="short"] :is(header, #foot, #all a + a) { box-shadow: none; }
+[data-lines="short"] header { position: relative; }
+[data-lines="short"] header::after, [data-lines="short"] #foot::before { content: ""; position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); height: 1px; box-shadow: inset 0 var(--hair) var(--line); }
+[data-lines="short"] header::after { bottom: 0; }
+[data-lines="short"] #foot::before { top: 0; }
+[data-lines="short"] #all a + a::before { content: ""; position: absolute; top: 22px; bottom: 22px; left: 0; width: 1px; box-shadow: inset var(--hair) 0 var(--line); }
+
 /* The number in the corner of each box, which is also its key. */
 #all a, #index a { position: relative; }
 [data-number]::after { content: attr(data-number); content: attr(data-number) / ""; position: absolute; top: 4px; right: 6px; font-size: 14px; font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; opacity: .75; }
@@ -195,12 +206,13 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
   header { column-gap: 8px; }
   /* One column leaves no margin for the map, so it sits across from the credit. */
   :root { --rail: 0px; }
+  [data-lines="short"] { --inset: var(--gutter); }
   #credit { grid-row: 3; }
   #map { position: static; grid-area: 3 / 2; justify-self: end; align-self: center; margin: -11px -1px -11px 0; }
   article svg { width: 54%; }
   h1 { font-size: 30px; }
   header p { font-size: calc(15px * var(--size)); }
-  article + article::before { inset: calc(var(--gap) / -2) calc(-1 * var(--gutter)) auto; width: auto; height: 1px; box-shadow: inset 0 var(--hair) var(--line); }
+  article + article::before { inset: calc(var(--gap) / -2) calc(var(--inset) - var(--gutter)) auto; width: auto; height: 1px; box-shadow: inset 0 var(--hair) var(--line); }
   #triplicate { grid-template-columns: minmax(0, 1fr); }
   #index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   #index a { padding: 10px; }

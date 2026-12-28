@@ -199,7 +199,7 @@
   const refresh = () => {
     buttons.forEach(button => {
       const { option, on, cycle, label } = button.dataset, value = root.dataset[option];
-      if (cycle) button.setAttribute('aria-label', label + ': ' + { menu: 'menu', both: 'menu and header', header: 'header', none: 'none', accent: 'accent', plain: 'grey', clear: 'none' }[value]);
+      if (cycle) button.setAttribute('aria-label', label + ': ' + { menu: 'menu', both: 'menu and header', header: 'header', none: 'none', accent: 'accent', plain: 'grey', clear: 'none', off: 'none', on: 'connected', short: 'separate' }[value]);
       else button.setAttribute('aria-pressed', value === on);
     });
     const icon = document.querySelector('link[rel="icon"]'), file = root.dataset.accent === 'blue' ? 'icon-blue.svg' : 'icon.svg';
