@@ -260,6 +260,8 @@
   foot.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) showMenu(); });
   foot.addEventListener('focusout', () => showMenu(2000));
   foot.addEventListener('click', () => { if (!mouse.matches) showMenu(4000); });
+  // A click leaves nothing focused; otherwise the next key pressed would hold the menu or the options open.
+  [fold, foot].forEach(part => part.addEventListener('click', e => { if (e.detail) e.target.closest('a, button')?.blur(); }));
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.body.classList.contains('listing')) document.getElementById('burger').click();
   });
