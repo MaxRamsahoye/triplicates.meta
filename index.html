@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-lines="off" data-font="serif">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +9,20 @@
 <meta property="og:description" content="Ten sets of three concepts that form one framework, all drawn with the same ninety-nine points.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
+<script>
+// The reader's own choices, applied before anything is drawn.
+for (const k of ['theme', 'lines', 'font']) try { const v = localStorage.getItem('triplicates-' + k); if (v) document.documentElement.dataset[k] = v; } catch {}
+</script>
 </head>
 <body>
 <header>
 <h1>Triplicates</h1>
 <p>10 triplicates, 30 concepts, visualised through 99 points.</p>
+<div id="options" role="group" aria-label="Display">
+<button type="button" data-option="theme" data-on="dark" data-off="light">Dark</button>
+<button type="button" data-option="lines" data-on="on" data-off="off">Lines</button>
+<button type="button" data-option="font" data-on="serif" data-off="sans">Serif</button>
+</div>
 </header>
 <main>
 <section id="triplicate" aria-label="Selected triplicate"></section>

@@ -102,5 +102,18 @@
   };
   level();
   document.fonts.ready.then(level);
+  // Each option is a button that is either on or off; the choice is kept for the next visit.
+  const root = document.documentElement;
+  document.querySelectorAll('#options button').forEach(button => {
+    const { option, on, off } = button.dataset;
+    const mark = () => button.setAttribute('aria-pressed', root.dataset[option] === on);
+    mark();
+    button.addEventListener('click', () => {
+      root.dataset[option] = root.dataset[option] === on ? off : on;
+      try { localStorage.setItem('triplicates-' + option, root.dataset[option]); } catch {}
+      mark();
+      if (option === 'font') { level(); document.fonts.ready.then(level); }
+    });
+  });
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }
