@@ -3,7 +3,8 @@
   const START = 6; // Simple, Complicated, Complex
   const figures = drawFigures();
   const slug = t => t.map(p => p.term.toLowerCase()).join('-');
-  const slugs = TRIPLICATES.map(slug);
+  const PAGES = [...TRIPLICATES, ABOUT.parts], LAST = TRIPLICATES.length;   // the last page is About
+  const slugs = [...TRIPLICATES.map(slug), 'about'];
   const make = (tag, cls, text) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -32,16 +33,21 @@
     return { dots, words, term, subtitle, text };
   });
 
-  const links = TRIPLICATES.map((t, i) => {
+  const links = PAGES.map((t, i) => {
     const a = make('a');
     a.href = '#' + slugs[i];
-    t.forEach(p => a.append(make('span', '', p.term)));
+    (i === LAST ? ['About'] : t.map(p => p.term)).forEach(name => a.append(make('span', '', name)));
     document.getElementById('all').append(a);
     return a;
   });
 
   const write = (panel, entry) => {
     for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part];
+    if (entry.link) {
+      const a = make('a', '', entry.link.text);
+      a.href = entry.link.href;
+      panel.text.append(a);
+    }
   };
 
   const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -51,16 +57,18 @@
     if (i === current) return;
     current = i;
     panels.forEach((panel, k) => {
-      write(panel, TRIPLICATES[i][k]);
+      write(panel, PAGES[i][k]);
       figures[i][k].forEach(([x, y, marked], n) => {
         panel.dots[n].style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
         panel.dots[n].classList.toggle('marked', !!marked);
       });
     });
     links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    document.getElementById('info').setAttribute('aria-current', i === LAST);
     const menu = document.getElementById('all'), item = links[i];   // (kept in view where the menu scrolls)
     menu.scrollTo({ left: item.offsetLeft - (menu.clientWidth - item.offsetWidth) / 2, behavior: motion() });
-    document.title = TRIPLICATES[i].map(p => p.term).join(', ') + ' | Triplicates';
+    document.querySelector('h1').textContent = i === LAST ? ABOUT.title : 'Triplicates';
+    document.title = (i === LAST ? 'About' : PAGES[i].map(p => p.term).join(', ')) + ' | Triplicates';
   };
 
   const route = () => {
@@ -77,7 +85,7 @@
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    const n = TRIPLICATES.length, i = (current + step + n) % n;
+    const n = PAGES.length, i = (current + step + n) % n;
     if (links.includes(document.activeElement)) links[i].focus({ preventScroll: true });
     location.hash = slugs[i];
     show(i); // at once, so that quick presses each count
@@ -92,11 +100,11 @@
     if (matchMedia('(max-width: 560px)').matches) return;
     let tallest = 0;
     panels.forEach((panel, k) => {
-      TRIPLICATES.forEach(t => {
+      PAGES.forEach(t => {
         write(panel, t[k]);
         tallest = Math.max(tallest, panel.words.offsetHeight);
       });
-      write(panel, TRIPLICATES[current][k]);
+      write(panel, PAGES[current][k]);
     });
     panels.forEach(p => { p.words.style.minHeight = tallest + 'px'; });
   };

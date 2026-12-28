@@ -174,3 +174,26 @@ const TRIPLICATES = [
     }
   ]
 ];
+
+// The About page, in the same form.
+const ABOUT = {
+  title: "In Triplicate",
+  parts: [
+    {
+      term: "One",
+      subtitle: "A framework is a single thought, held in more than one part.",
+      text: "Most of the ideas here are familiar on their own. Set beside two others, each says something that it could not say alone: complicated becomes clear next to simple and complex, and alignment makes sense only against catastrophe and dystopia. The aim each time is not three definitions but one picture, to be taken in at a glance and thought about for longer. Take one term away, and the other two lose their shape."
+    },
+    {
+      term: "Three",
+      subtitle: "One is a statement, two is an argument, and three is a pattern.",
+      text: "Two terms tend to harden into a choice between sides. A third can open the choice up, by joining them, passing beyond them or showing what both had left out. The ten triplicates do this in different ways: some are stages, some are layers, and some are rival answers to one question. ",
+      link: { text: "Each has a fuller entry on the Civilisation Theory Map.", href: "https://maxramsahoye.github.io/civilisationtheory.map/#triplicates" }
+    },
+    {
+      term: "Ninety-Nine",
+      subtitle: "The same points draw everything. Only the arrangement changes.",
+      text: "Ninety-nine dots are enough for a temple, a tree or a pair of gears. As you move from one triplicate to the next, none is added and none is taken away; they only find new places. Orange picks out where to look first. Ninety-nine divides by three, and by three again, and stops one short of a hundred. The missing point is the one you are looking from."
+    }
+  ]
+};

@@ -10,6 +10,6 @@ It is a static site with no build step: open `index.html`, or serve the folder f
 - `site.js`, `site.css`: the page itself.
 - `fonts/`: ET Bembo (published as ET Book, MIT License) and Inter Tight (SIL Open Font License).
 
-Each triplicate has its own link, such as `#simple-complicated-complex`. The left and right arrow keys move between them.
+Each triplicate has its own link, such as `#simple-complicated-complex`. The About page is `#about`; its wording is at the end of `triplicates.js`. The left and right arrow keys move between them all.
 
 The buttons at the top right switch the dark theme, the dividing lines and the serif font. The defaults (dark, no lines, serif) are set on the `<html>` tag in `index.html`.

@@ -1,5 +1,5 @@
 // Thirty drawings, each made of the same 99 points on a 100 x 100 field.
-// drawFigures()[triplicate][0..2] is a list of [x, y, marked]; marked points are orange.
+// The last three belong to the About page. drawFigures()[page][0..2] is a list of [x, y, marked]; marked points are orange.
 function drawFigures() {
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, G = 2.39996, TAU = Math.PI * 2;
   const seq = (n, f) => Array.from({ length: n }, (_, k) => f(k, n > 1 ? k / (n - 1) : 0));
@@ -60,6 +60,8 @@ function drawFigures() {
     [[[20, 50, 1], ...disc(66, 50, 20, 98)], [[34, 50, 1], ...disc(60, 50, 10, 40), ...ring(50, 50, 32, 58)], [[42, 50, 1], ...disc(55, 50, 5, 14), ...ring(50, 50, 16, 24), ...ring(50, 50, 28, 30), ...ring(50, 50, 40, 30, 1)]],
     [[...whole, ...parts],
      seq(99, k => { const a = .97 + (k % 11) / 10 * 1.2, q = 5 + 9.2 * Math.floor(k / 11); return [50 + q * Math.cos(a), 12 + q * Math.sin(a), k < 11 ? 1 : 0]; }),
-     [...sp, ...sp.slice(0, 18)]]
+     [...sp, ...sp.slice(0, 18)]],
+    // About: one whole of ninety-nine, three of thirty-three, ninety-nine of one.
+    [disc(50, 50, 17, 99, 1), [...disc(50, 26, 13, 33, 1), ...disc(26, 68, 13, 33), ...disc(74, 68, 13, 33)], disc(50, 50, 44, 99).map((p, k) => k ? p : [p[0], p[1], 1])]
   ];
 }

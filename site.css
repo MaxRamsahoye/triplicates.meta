@@ -22,13 +22,13 @@ header p { font-size: calc(19px * var(--size)); line-height: 1.35; }
 
 header p { margin-left: auto; }
 #options { display: flex; align-self: center; gap: 4px; }
-#options button { padding: 7px; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
+#options button, #options a { padding: 7px; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
 #options svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* Each icon shows the present setting: moon or sun, lines or none, T with serifs or without. */
 #options [aria-pressed="true"] .off, #options [aria-pressed="false"] .on { display: none; }
 #options .faint { opacity: .45; }
-#options button:hover { background: var(--tint); }
-#options button:focus-visible { outline: 3px solid var(--mark); outline-offset: -1px; }
+#options button:hover, #options a:hover { background: var(--tint); }
+#options button:focus-visible, #options a:focus-visible { outline: 3px solid var(--mark); outline-offset: -1px; }
 
 main { flex: 1; display: flex; flex-direction: column; }
 
@@ -44,10 +44,13 @@ article div { padding: 0; }
 h2 { font-size: calc(clamp(24px, 3.1vw, 48px) * var(--size)); line-height: 1.05; font-weight: var(--heading); letter-spacing: calc(-.035em * var(--tight)); }
 article p { margin-top: var(--step); max-width: 34em; font-size: calc(clamp(15.5px, 1.12vw, 18px) * var(--size)); line-height: 1.5; }
 article .subtitle { margin-top: calc(var(--step) * .8); font-size: calc(clamp(17px, 1.4vw, 22px) * var(--size)); font-weight: 500; line-height: 1.3; }
+article p a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+article p a:hover { color: var(--mark); }
 
 /* The menu: one row, always at the bottom of the screen, scrolling sideways where it does not fit. */
 #all { position: sticky; bottom: 0; display: flex; overflow-x: auto; scrollbar-width: thin; background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-#all a { flex: 1 0 126px; padding: 12px 10px; color: inherit; font-size: calc(14px * var(--size)); font-weight: 500; line-height: 1.35; text-decoration: none; }
+#all a { flex: 1 0 120px; padding: 12px 8px; color: inherit; font-size: calc(14px * var(--size)); font-weight: 500; line-height: 1.35; text-decoration: none; }
+#all a:last-child { flex: 0 0 auto; padding-right: 12px; }
 #all a + a { border-left: 1px solid var(--line); }
 #all span { display: block; white-space: nowrap; }
 #all a:hover { background: var(--tint); }
