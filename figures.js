@@ -39,7 +39,7 @@ function drawFigures() {
   for (let k = 0; k < 9000 && parts.length < 60; k++) { const t = Math.pow(rnd(), 1.6), x = 50 + (rnd() * 2 - 1) * 43 * (1 - .62 * t), y = 92 - 34 * t; if (parts.every(o => Math.hypot(o[0] - x, o[1] - y) > 3.6)) parts.push([x, y]); }
   const whole = ring(50, 31, 22, 99 - parts.length, 1); s = 7;
   return [
-    [rings((r, a) => [50 + r * Math.cos(a), 50 + r * Math.sin(a)]),
+    [rings((r, a, k) => [50 + r * Math.cos(a), 50 + r * Math.sin(a), inGap(k)]),   // marked: what falls away in the next
      rings((r, a, k) => inGap(k) ? [50 + r * .5 + rnd() * 26, 92 - rnd() * 7, 1] : [50 + r * Math.cos(a), 50 + r * Math.sin(a)]),
      (() => { let g = 0; return rings((r, a, k) => { if (!inGap(k)) return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; const q = 9 * Math.sqrt((g + .5) / 18), b = g++ * G; return [50 + q * Math.cos(b), 50 + q * Math.sin(b), 1]; }); })()],
     [[...disc(50, 50, 7, 12, 1), ...seq(87, k => { const a = k * G, q = 20 + 25 * Math.sqrt(rnd()); return [50 + q * Math.cos(a), 50 + q * Math.sin(a)]; })],
@@ -48,19 +48,19 @@ function drawFigures() {
     [seq(99, k => { const a = (k % 11) / 11 * TAU + (rnd() - .5) * .3, q = 5 + 42 * Math.pow(Math.floor(k / 11) / 8, 1.4) + rnd() * 3; return [50 + q * Math.cos(a), 50 + q * Math.sin(a), k < 11 ? 1 : 0]; }),
      grid(9, 11, 36, 32.5, 3.5, 3.5).map((d, k) => k === 49 ? [d[0], d[1], 1] : d),
      headings],
-    [grid(33, 3, 6, 78, 2.75, 5), [...line(6, 88, 94, 88, 33), ...columns(11, 1)], [...line(6, 88, 94, 88, 27), ...columns(6), ...roof]],
-    [[...arc(50, 72, 45, 45, -2.55, -.59, 33), ...arc(50, 22, 45, 45, .59, 2.55, 33), ...disc(50, 47, 13, 33, 1)], disc(50, 50, 27, 99),
+    [grid(33, 3, 6, 78, 2.75, 5).map((d, k) => [...d, k < 33]), [...line(6, 88, 94, 88, 33), ...columns(11, 1)], [...line(6, 88, 94, 88, 27), ...columns(6), ...roof]],
+    [[...arc(50, 72, 45, 45, -2.55, -.59, 33), ...arc(50, 22, 45, 45, .59, 2.55, 33), ...disc(50, 47, 13, 33, 1)], disc(50, 50, 27, 99).map(([x, y], k) => [x, y, k < 14]),
      [...line(18, 38, 82, 26, 25), ...line(50, 32, 50, 82, 20), ...disc(18, 53, 10, 40), ...disc(82, 38, 6, 14, 1)]],
     [tree, man,
      [...ring(50, 50, 25, 33), ...seq(48, k => { const a = Math.floor(k / 4) / 12 * TAU, u = k % 2 ? .07 : -.07, q = k % 4 < 2 ? 30 : 35; return [50 + q * Math.cos(a + u), 50 + q * Math.sin(a + u)]; }), ...ring(50, 50, 9, 18, 1)]],
-    [[...disc(20, 50, 15, 43), ...line(37.5, 50, 62.5, 50, 10), ...disc(80, 50, 15, 46, 1)], gears, lor],
-    [[...ring(50, 50, 38, 39), ...seq(30, k => [50 + 17 * Math.cos(k / 30 * TAU), 50 + 38 * Math.sin(k / 30 * TAU)]), ...line(14, 50, 86, 50, 18), ...line(22, 27, 78, 27, 6), ...line(22, 73, 78, 73, 6)],
-     seq(9, k => disc(20 + (k % 3) * 30, 20 + Math.floor(k / 3) * 30, 7, 11)).flat(),
+    [[...disc(20, 50, 15, 43), ...line(37.5, 50, 62.5, 50, 10), ...disc(80, 50, 15, 46, 1)], gears, lor.map(([x, y]) => [x, y, x < 50])],   // one of its two wings
+    [[...ring(50, 50, 38, 39), ...seq(30, k => [50 + 17 * Math.cos(k / 30 * TAU), 50 + 38 * Math.sin(k / 30 * TAU)]), ...line(14, 50, 86, 50, 18, 1), ...line(22, 27, 78, 27, 6), ...line(22, 73, 78, 73, 6)],
+     seq(9, k => disc(20 + (k % 3) * 30, 20 + Math.floor(k / 3) * 30, 7, 11).map(([x, y], n) => [x, y, !n])).flat(),   // each with a centre of its own
      [...nine.flatMap(([x, y]) => disc(x, y, 5.5, 7)), ...nine.flatMap(([x, y]) => [.3, .48, .66, .84].map(t => [50 + (x - 50) * (t - .12), 50 + (y - 50) * (t - .12), 1]))]],
     [[[20, 50, 1], ...disc(66, 50, 20, 98)], [[34, 50, 1], ...disc(60, 50, 10, 40), ...ring(50, 50, 32, 58)], [[42, 50, 1], ...disc(55, 50, 5, 14), ...ring(50, 50, 16, 24), ...ring(50, 50, 28, 30), ...ring(50, 50, 40, 30, 1)]],
     [[...whole, ...parts],
      seq(99, k => { const a = .97 + (k % 11) / 10 * 1.2, q = 5 + 9.2 * Math.floor(k / 11); return [50 + q * Math.cos(a), 12 + q * Math.sin(a), k < 11 ? 1 : 0]; }),
-     [...sp, ...sp.slice(0, 18)]],
+     (sp => [...sp, ...sp.slice(0, 18)])(sp.map(([x, y], k) => [x, y, k < 27]))],   // marked: the whole again, in a part of itself
 // About: the same points as one, as two and as three, the latest in orange.
     [disc(50, 50, 24, 99, 1), [...disc(29, 50, 17, 49), ...disc(71, 50, 17, 50, 1)], [...disc(28, 67, 14, 33), ...disc(72, 67, 14, 33), ...disc(50, 29, 14, 33, 1)]]
   ];
