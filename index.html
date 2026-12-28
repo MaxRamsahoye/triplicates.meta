@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lines="off" data-band="menu" data-menu="clear" data-accent="blue" data-font="serif">
+<html lang="en" data-theme="dark" data-lines="off" data-band="menu" data-menu="clear" data-accent="blue" data-font="serif" data-art="dots">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="site.css">
 <script>
 // The reader's own choices, applied before anything is drawn.
-for (const k of ['theme', 'lines', 'band', 'menu', 'accent', 'font']) try { const v = localStorage.getItem('triplicates-' + k); if (v) document.documentElement.dataset[k] = v; } catch {}
+for (const k of ['theme', 'lines', 'band', 'menu', 'accent', 'font', 'art']) try { const v = localStorage.getItem('triplicates-' + k); if (v) document.documentElement.dataset[k] = v; } catch {}
 document.documentElement.classList.add('loading');
 </script>
 </head>
@@ -53,12 +53,13 @@ document.documentElement.classList.add('loading');
 </script>
 <header>
 <h1><a href="./">Triplicates</a></h1>
-<p id="tagline">10 triplicates, 30 concepts, drawn with ninety-nine dots.</p>
+<p id="tagline">10 triplicates, 30 concepts, drawn <span id="drawn">with ninety-nine dots</span>.</p>
 <p id="credit"><a href="./">A project</a> by <a href="https://maxramsahoye.github.io/max/">Max Ramsahoye</a></p>
 <div id="options" role="group" aria-label="Display">
 <div id="fold" class="closed">
 <button type="button" id="more" aria-label="Display options" title="Display options" aria-expanded="false" aria-controls="tray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2.1-1 1.7-2.2-.6-1.7.3-3.3 2.2-3.3h2.2c1.5 0 2.4-1.1 2.4-2.7C20.5 7.2 16.7 3.5 12 3.5Z"/><path stroke-width="2.6" d="M7.7 12.5v.01M9.5 8.3v.01M14 7.7v.01"/></svg></button>
 <div id="tray"><div>
+<button type="button" data-option="art" data-cycle="dots squares engraving" data-label="Art style" aria-label="Art style" aria-keyshortcuts="S" title="Art style: dots, squares or engraving (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="as-dots" d="M6 6v.01M12 6v.01M18 6v.01M6 12v.01M12 12v.01M18 12v.01M6 18v.01M12 18v.01M18 18v.01"/><path class="as-squares" d="M5 5h5.5v5.5H5ZM13.5 5H19v5.5h-5.5ZM5 13.5h5.5V19H5ZM13.5 13.5H19V19h-5.5Z"/><path class="as-engraving" d="M9 4.5h6M5.5 8.2h13M4 12h16M5.5 15.8h13M9 19.5h6"/></svg></button>
 <button type="button" data-option="font" data-on="serif" data-off="sans" aria-label="Serif font" aria-keyshortcuts="F" title="Serif or sans-serif (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M5 8.5V5h14v3.5M12 5v14M9 19h6"/><path class="off" d="M5 5h14M12 5v14"/></svg></button>
 <button type="button" data-option="lines" data-cycle="off on short" data-label="Dividing lines" aria-label="Dividing lines" aria-keyshortcuts="L" title="Dividing lines: none, connected or separate (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line-off faint" d="M3 5h18M3 19h18M9 5v14M15 5v14"/><path class="line-on" d="M3 5h18M3 19h18M9 5v14M15 5v14"/><path class="line-short" d="M6 4h12M6 20h12M9 8.5v7M15 8.5v7"/></svg></button>
 <button type="button" data-option="band" data-cycle="menu both header none" data-label="Band colour" aria-label="Band colour" aria-keyshortcuts="B" title="Band colour: menu, both, header or none (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="head" fill="currentColor" d="M4 4h16v4.5H4Z"/><path class="foot" fill="currentColor" d="M4 15.5h16V20H4Z"/><path d="M4 4h16v16H4Z"/></svg></button>
@@ -85,6 +86,7 @@ document.documentElement.classList.add('loading');
 <noscript><p style="padding: 24px">This page needs JavaScript to draw the triplicates.</p></noscript>
 <script src="triplicates.js"></script>
 <script src="figures.js"></script>
+<script src="styles.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

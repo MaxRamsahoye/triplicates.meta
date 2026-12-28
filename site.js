@@ -1,6 +1,20 @@
 {
   const SVG = 'http://www.w3.org/2000/svg';
   const figures = drawFigures();
+  // The drawings come in three styles: ninety-nine dots, ninety-nine squares, or an engraving. The other two are worked out when first asked for.
+  const art = () => document.documentElement.dataset.art;
+  const once = f => { let made; return () => made ??= f(); };
+  const squares = once(squareArt), engravings = once(engravedArt), etched = new Map();
+  const etching = (n, gap) => {
+    const light = document.documentElement.dataset.theme === 'light', key = [n, gap, light].join();
+    if (!etched.has(key)) etched.set(key, engrave(engravings()[n], gap, light));
+    return etched.get(key);
+  };
+  const DRAWN = {
+    dots: ['with ninety-nine dots', 'The drawings all use the same ninety-nine dots, which move into place when you switch.'],
+    squares: ['with ninety-nine squares', 'The drawings all use the same ninety-nine squares, which grow and shrink when you switch.'],
+    engraving: ['in engraved lines', 'The drawings are made of level lines, which thicken and thin when you switch.'],
+  };
   const slug = t => t.map(p => p.term.toLowerCase()).join('-');
   const PAGES = [...TRIPLICATES, ABOUT.parts], LAST = TRIPLICATES.length;   // the last page, About, is also the homepage
   const slugs = [...TRIPLICATES.map(slug), ''], HOME = location.pathname + location.search;
@@ -11,17 +25,23 @@
     return el;
   };
 
-  // Three panels, whose 99 circles are kept and moved, never redrawn.
+  // Three panels, whose 99 dots are kept and moved, never redrawn.
   const panels = [0, 1, 2].map(() => {
     const panel = make('article');
     const svg = document.createElementNS(SVG, 'svg');
     svg.setAttribute('viewBox', '0 0 100 100');
     svg.setAttribute('aria-hidden', 'true');
     const dots = Array.from({ length: 99 }, () => {
-      const c = document.createElementNS(SVG, 'circle');
-      c.setAttribute('r', '1.15');
+      const c = document.createElementNS(SVG, 'rect');   // a square with round corners, or without
+      for (const [k, v] of Object.entries({ x: -1.15, y: -1.15, width: 2.3, height: 2.3 })) c.setAttribute(k, v);
       svg.append(c);
       return c;
+    });
+    const lines = ['', 'marked'].map(cls => {
+      const path = document.createElementNS(SVG, 'path');
+      if (cls) path.setAttribute('class', cls);
+      svg.append(path);
+      return path;
     });
     const term = make('h2'), subtitle = make('p', 'subtitle'), text = make('p');
     term.setAttribute('aria-live', 'polite');
@@ -29,7 +49,7 @@
     words.append(term, subtitle, text);
     panel.append(svg, words);
     document.getElementById('triplicate').append(panel);
-    return { dots, words, term, subtitle, text };
+    return { dots, lines, words, term, subtitle, text };
   });
 
   const links = PAGES.map((t, i) => {
@@ -41,26 +61,22 @@
     return a;
   });
 
-  // The menu page. Each small drawing is two paths of dots, plain and marked.
-  const card = (href, figures, names) => {
+  // The menu page. Its small drawings are drawn when it is first opened, and again in another style.
+  const card = (href, n, count, names) => {
     const a = make('a'), drawings = make('div');
     a.href = href;
-    figures.forEach(dots => {
+    for (let k = 0; k < count; k++) {
       const svg = document.createElementNS(SVG, 'svg');
       svg.setAttribute('viewBox', '0 0 100 100');
       svg.setAttribute('aria-hidden', 'true');
-      for (const marked of [false, true]) {
-        const path = document.createElementNS(SVG, 'path');
-        path.setAttribute('d', dots.filter(d => !!d[2] === marked).map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}h.01`).join(''));
-        if (marked) path.setAttribute('class', 'marked');
-        svg.append(path);
-      }
+      small[n + k] = svg;
       drawings.append(svg);
-    });
+    }
     a.append(drawings, ...names.map(name => make('span', '', name)));
     return a;
   };
-  const entries = PAGES.map((t, i) => card(links[i].getAttribute('href'), figures[i], i === LAST ? ['About'] : t.map(p => p.term)));
+  const small = [];
+  const entries = PAGES.map((t, i) => card(links[i].getAttribute('href'), i * 3, 3, i === LAST ? ['About'] : t.map(p => p.term)));
   // Max's own card: the M of civilisationtheory.map, as ninety-nine dots along its outline.
   const corners = [[10, 90], [10, 10], [30, 10], [50, 40], [70, 10], [90, 10], [90, 90], [70, 90], [70, 46], [50, 74], [30, 46], [30, 90], [10, 90]];
   const sides = corners.slice(1).map((to, i) => [corners[i], to, Math.hypot(to[0] - corners[i][0], to[1] - corners[i][1])]);
@@ -71,7 +87,28 @@
     const [from, to, length] = sides[k], at = j => from[j] + (to[j] - from[j]) * along / length;
     return [at(0), at(1), k === 2 || k === 3 || k === 8 || k === 9];
   });
-  const max = card('https://maxramsahoye.github.io/max/', [letter], ['Max Ramsahoye']);
+  const max = card('https://maxramsahoye.github.io/max/', 33, 1, ['Max Ramsahoye']);
+  const dotted = [...figures.flat(), letter];
+  let drawn;
+  const drawSmall = () => {
+    const look = art() + (art() === 'engraving' ? document.documentElement.dataset.theme : '');
+    if (drawn === look || !document.body.classList.contains('listing')) return;
+    drawn = look;
+    const style = art();
+    small.forEach((svg, n) => {
+      const at = (list, size) => list.map(([x, y]) => size ? `M${(x - size / 2).toFixed(1)} ${y}h${size}` : `M${x.toFixed(1)} ${y.toFixed(1)}h.01`).join('');
+      const paths = style === 'engraving' ? etching(n, 3.2).map(tones => engraved(tones, 3.2))
+        : style === 'squares' ? ['#', 'b', '.'].map(kind => at(squares()[n].filter(s => s[2] === kind), kind === '.' ? 0 : 7.4))
+        : [false, true].map(marked => at(dotted[n].filter(d => !!d[2] === marked)));
+      svg.setAttribute('class', style);
+      svg.replaceChildren(...paths.map((d, i) => {
+        const path = document.createElementNS(SVG, 'path');
+        path.setAttribute('d', d);
+        if (i) path.setAttribute('class', ['', 'marked', 'off'][i]);
+        return path;
+      }));
+    });
+  };
   // Each item's number, in the corner of its box, is also its key: 1 to 9, 0 for the tenth, and A for About.
   const keys = PAGES.map((_, i) => i === LAST ? 'A' : String((i + 1) % 10));
   [links, entries].forEach(list => list.forEach((a, i) => {
@@ -81,7 +118,7 @@
   document.getElementById('index').append(entries[LAST], max, make('hr'), ...entries.slice(0, LAST));   // About and Max first, above a line
 
   const write = (panel, entry) => {
-    for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part];
+    for (const part of ['term', 'subtitle', 'text']) panel[part].textContent = entry[part].replace('{how}', DRAWN[art()][1]);
   };
 
   const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -102,17 +139,39 @@
     cards.classList.add('changing');
     changing ??= setTimeout(() => { changing = undefined; words(); cards.classList.remove('changing'); }, 220);
   };
+  // An engraving's lines swell and thin from what is there to what is asked for; with nothing asked for, they thin away.
+  const GAP = 1.9;
+  const etch = (panel, to) => {
+    if (!to && !panel.tones) return;
+    cancelAnimationFrame(panel.frame);
+    const lay = (tones, skip) => tones.forEach((t, m) => panel.lines[m].setAttribute('d', engraved(t, GAP, skip)));
+    const end = () => { panel.tones = to; if (to) lay(to); else panel.lines.forEach(l => l.removeAttribute('d')); };
+    if (motion() === 'auto' || document.documentElement.classList.contains('loading')) return end();
+    const blank = new Float32Array((to || panel.tones)[0].length), from = panel.tones || [blank, blank], start = performance.now(), length = to ? 900 : 450;
+    const step = now => {
+      const k = Math.max(0, (now - start) / length), e = k * k * (3 - 2 * k);
+      if (k >= 1) return end();
+      panel.tones = from.map((f, m) => f.map((t, n) => t + ((to ? to[m][n] : 0) - t) * e));
+      lay(panel.tones, 2);
+      panel.frame = requestAnimationFrame(step);
+    };
+    panel.frame = requestAnimationFrame(step);
+  };
+  const draw = () => panels.forEach((panel, k) => {
+    const n = current * 3 + k, grid = art() === 'squares';
+    (grid ? squares()[n] : figures[current][k]).forEach(([x, y, kind], d) => {
+      const off = grid && kind === '.', dot = panel.dots[d];
+      dot.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${grid ? off ? .6 : 3.217 : 1})`;
+      dot.setAttribute('class', off ? 'off' : (grid ? kind === 'b' : kind) ? 'marked' : '');
+    });
+    etch(panel, art() === 'engraving' ? etching(n, GAP) : null);
+  });
   const show = (i, atOnce) => {
     if (i === current) return;
     const first = current < 0;
     current = i;
     if (first || atOnce || motion() === 'auto') words(); else change();
-    panels.forEach((panel, k) => {
-      figures[i][k].forEach(([x, y, marked], n) => {
-        panel.dots[n].style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
-        panel.dots[n].classList.toggle('marked', !!marked);
-      });
-    });
+    draw();
     [links, entries].forEach(list => list.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     const names = link => [...link.children].map(name => name.textContent).join(', ');
     document.querySelectorAll('[data-step]').forEach(a => {
@@ -133,6 +192,7 @@
     document.body.classList.toggle('listing', menu);
     if (!menu || current < 0) show(i < 0 ? LAST : i, was);
     if (was && !menu) settle();
+    drawSmall();
     // On the menu page the same icon closes it, going back to the triplicate that was open.
     const burger = document.getElementById('burger');
     burger.setAttribute('href', menu ? links[current].getAttribute('href') : '#menu');
@@ -231,9 +291,10 @@
   const refresh = () => {
     buttons.forEach(button => {
       const { option, on, cycle, label } = button.dataset, value = root.dataset[option];
-      if (cycle) button.setAttribute('aria-label', label + ': ' + { menu: 'menu', both: 'menu and header', header: 'header', none: 'none', accent: 'accent', plain: 'grey', clear: 'none', off: 'none', on: 'connected', short: 'separate' }[value]);
+      if (cycle) button.setAttribute('aria-label', label + ': ' + { menu: 'menu', both: 'menu and header', header: 'header', none: 'none', accent: 'accent', plain: 'grey', clear: 'none', off: 'none', on: 'connected', short: 'separate', dots: 'dots', squares: 'squares', engraving: 'engraving' }[value]);
       else button.setAttribute('aria-pressed', value === on);
     });
+    document.getElementById('drawn').textContent = DRAWN[art()][0];
     const icon = document.querySelector('link[rel="icon"]'), file = root.dataset.accent === 'blue' ? 'icon-blue.svg' : 'icon.svg';
     if (icon.getAttribute('href') !== file) icon.setAttribute('href', file);
   };
@@ -252,6 +313,8 @@
     }
     refresh();
     if (option === 'font') settle();
+    if (option === 'art') { words(); settle(); }
+    if (option === 'art' || (option === 'theme' && art() === 'engraving')) { draw(); drawSmall(); }
   }));
   refresh();
 
@@ -302,6 +365,7 @@
   [fold, foot].forEach(part => part.addEventListener('click', e => { if (e.detail) e.target.closest('a, button')?.blur(); }));
   // Changing a setting brings the menu back for a moment, to show what it does there. (The accent only shows on a coloured menu.)
   buttons.forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.option === 'art') return;   // not in the menu
     if (button.dataset.option !== 'accent' || root.dataset.menu === 'accent') showMenu(2000);
   }));
   addEventListener('keydown', e => {

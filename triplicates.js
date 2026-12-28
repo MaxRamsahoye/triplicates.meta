@@ -186,7 +186,7 @@ const ABOUT = {
     {
       term: "Two",
       subtitle: "What is on the site",
-      text: "There are ten triplicates, listed in the menu at the bottom. You can also use the left and right arrow keys. Each concept has a drawing, a short definition and a longer explanation. The drawings all use the same ninety-nine dots, which move into place when you switch. Some are pictures, like the temple and the tree. Others are closer to diagrams, and may only make sense once you have read the text."
+      text: "There are ten triplicates, listed in the menu at the bottom. You can also use the left and right arrow keys. Each concept has a drawing, a short definition and a longer explanation. {how} Some are pictures, like the temple and the tree. Others are closer to diagrams, and may only make sense once you have read the text."
     },
     {
       term: "Three",

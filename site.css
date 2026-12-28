@@ -37,14 +37,16 @@ html:not(.loading) #tagline { animation: leave .7s 2s ease-in both; }
 #fold { display: flex; }
 /* The icons in the tray slide into the palette, which stays where it is. */
 #more { order: 1; }
-#tray { overflow: hidden; width: calc(5 * var(--cell)); transition: width .4s cubic-bezier(.5, 0, .15, 1), opacity .3s, visibility 0s; }
-#tray div { display: flex; width: calc(5 * var(--cell)); }
+#tray { overflow: hidden; width: calc(6 * var(--cell)); transition: width .4s cubic-bezier(.5, 0, .15, 1), opacity .3s, visibility 0s; }
+#tray div { display: flex; width: calc(6 * var(--cell)); }
 #fold.closed #tray { width: 0; opacity: 0; visibility: hidden; transition-delay: 0s, .1s, .4s; }
 #options button, #options a { flex: none; display: grid; place-items: center; width: var(--cell); height: var(--cell); padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
 #options svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* Each icon shows the present setting: moon or sun, lines or none, which bands, T with serifs or without. */
 #options [aria-pressed="true"] .off, #options [aria-pressed="false"] .on { display: none; }
 [data-band="menu"] .head, [data-band="header"] .foot, [data-band="none"] :is(.head, .foot) { display: none; }
+[data-art="dots"] :is(.as-squares, .as-engraving), [data-art="squares"] :is(.as-dots, .as-engraving), [data-art="engraving"] :is(.as-dots, .as-squares) { display: none; }
+#options .as-dots { stroke-width: 3; }
 [data-lines="off"] :is(.line-on, .line-short), [data-lines="on"] :is(.line-off, .line-short), [data-lines="short"] :is(.line-off, .line-on) { display: none; }
 [data-menu="accent"] :is(.as-plain, .as-clear), [data-menu="plain"] :is(.as-accent, .as-clear), [data-menu="clear"] :is(.as-accent, .as-plain) { display: none; }
 #options .as-plain { opacity: .45; }
@@ -61,9 +63,16 @@ article { position: relative; display: flex; flex-direction: column; justify-con
 /* The dividing lines, halfway between the columns. */
 article + article::before { content: ""; position: absolute; top: var(--inset); bottom: var(--inset); left: calc(var(--gap) / -2); width: 1px; box-shadow: inset var(--hair) 0 var(--line); }
 article svg { flex: none; display: block; width: 62%; max-height: 27vh; margin: 0 auto var(--step); }
-article circle, #loader circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s; }
-.loading article circle { transition: none; }
-article circle.marked, #loader circle.marked { fill: var(--mark); }
+article rect, #loader circle { fill: var(--ink); transition: transform 1s cubic-bezier(.5, 0, .15, 1), fill .6s, rx .6s, opacity .5s; }
+article rect { rx: 1.15px; }
+.loading article rect { transition: none; }
+article rect.marked, #loader circle.marked { fill: var(--mark); }
+/* As squares, the same ninety-nine keep their places in a grid, and grow or shrink; as an engraving, lines take over from them. */
+[data-art="squares"] article rect { rx: 0px; }
+[data-art="squares"] article rect.off { opacity: .4; }
+[data-art="engraving"] article rect { opacity: 0; }
+article path { fill: var(--ink); transition: fill .6s; }
+article path.marked { fill: var(--mark); }
 article div { transition: opacity .5s ease-out, transform .5s cubic-bezier(.2, .6, .2, 1); }
 article:nth-child(2) div { transition-delay: .07s; }
 article:nth-child(3) div { transition-delay: .14s; }
@@ -138,6 +147,10 @@ p a:hover { color: var(--mark); }
 #index svg { flex: 1; fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
 #index svg:only-child { flex: 0 0 28%; }   /* one drawing, the size of one of three */
 #index .marked { stroke: var(--mark); }
+#index .squares path { stroke-width: 7.4; stroke-linecap: butt; }
+#index .squares .off { stroke-width: 1.8; stroke-linecap: square; opacity: .4; }
+#index .engraving path { fill: var(--ink); stroke: none; }
+#index .engraving .marked { fill: var(--mark); }
 #index span { display: block; }
 /* Between the cards and the menu page: one fades away, then the other appears, settling into place. The header stays still. */
 header { view-transition-name: header; }
@@ -240,4 +253,4 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
   article .subtitle { font-size: calc(22px * var(--size)); }
 }
 @media (max-width: 389px) { #options { --cell: 36px; } }
-@media (prefers-reduced-motion: reduce) { html:not(.loading) #tagline { animation-duration: .01s; } #arrow, #loader svg { animation: none; } article circle, article div, #tray, #options .swatch, #all, #all a, #all a::after, #loader { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.loading) #tagline { animation-duration: .01s; } #arrow, #loader svg { animation: none; } article rect, article path, article div, #tray, #options .swatch, #all, #all a, #all a::after, #loader { transition: none; } }
