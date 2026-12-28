@@ -6,11 +6,12 @@
 }
 @font-face { font-family: "ET Bembo"; src: url(fonts/et-book-roman.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "ET Bembo"; src: url(fonts/et-book-semi-bold.woff2) format("woff2"); font-weight: 500 700; font-display: swap; }
-:root { --ink: #111; --paper: #fff; --band: #f4ebdf; --mark: #e84a00; --tint: #ffe3d6; --gutter: clamp(16px, 2.2vw, 28px); --space: clamp(20px, 3.5vh, 40px); --step: clamp(16px, 2.6vh, 30px); --gap: clamp(56px, 7vw, 124px); }
-/* The three display options, set on <html>: theme, lines and font. */
+:root { --ink: #111; --paper: #fff; --band: #f3f3f3; --mark: #e84a00; --tint: #ffe3d6; --gutter: clamp(16px, 2.2vw, 28px); --space: clamp(20px, 3.5vh, 40px); --step: clamp(16px, 2.6vh, 30px); --gap: clamp(56px, 7vw, 124px); }
+/* The four display options, set on <html>: theme, lines, band and font. */
 :root { color-scheme: light; --line: transparent; --font: "Inter Tight", Arial, sans-serif; --heading: 600; --tight: 1; --size: 1; }
-[data-theme="dark"] { color-scheme: dark; --ink: #f1efea; --paper: #131313; --band: #2b221b; --mark: #ff6a2b; --tint: #47210f; }
+[data-theme="dark"] { color-scheme: dark; --ink: #f1efea; --paper: #131313; --band: #0a0a0a; --mark: #ff6a2b; --tint: #47210f; }
 [data-lines="on"] { --line: var(--ink); }
+[data-band="menu"] header, [data-band="none"] :is(header, #all) { --band: var(--paper); }
 [data-font="serif"] { --font: "ET Bembo", Palatino, "Palatino Linotype", Georgia, serif; --heading: 400; --tight: .3; --size: 1.05; }
 * { box-sizing: border-box; min-width: 0; }
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 var(--font); }
@@ -24,11 +25,17 @@ h1 a:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
 header p { font-size: calc(19px * var(--size)); line-height: 1.35; }
 
 #credit { margin-left: auto; }
-#options { display: flex; align-self: center; gap: 4px; }
-#options button, #options a { padding: 7px; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
+#options { --cell: 40px; display: flex; align-self: center; }
+/* The icons slide into the three dots, which stay where they are. */
+#more { order: 1; }
+#tray { overflow: hidden; width: calc(5 * var(--cell)); transition: width .4s cubic-bezier(.5, 0, .15, 1), opacity .3s, visibility 0s; }
+#tray div { display: flex; width: calc(5 * var(--cell)); }
+#options.closed #tray { width: 0; opacity: 0; visibility: hidden; transition-delay: 0s, .1s, .4s; }
+#options button, #options a { flex: none; display: grid; place-items: center; width: var(--cell); height: var(--cell); padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
 #options svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-/* Each icon shows the present setting: moon or sun, lines or none, T with serifs or without. */
+/* Each icon shows the present setting: moon or sun, lines or none, which bands, T with serifs or without. */
 #options [aria-pressed="true"] .off, #options [aria-pressed="false"] .on { display: none; }
+[data-band="menu"] .head, [data-band="none"] :is(.head, .foot) { display: none; }
 #options .faint { opacity: .45; }
 #options button:hover, #options a:hover { background: var(--tint); }
 #options button:focus-visible, #options a:focus-visible { outline: 3px solid var(--mark); outline-offset: -1px; }
@@ -69,19 +76,20 @@ p a:hover { color: var(--mark); }
   article .subtitle { line-height: 1.26; }
   #all a { padding-block: 9px; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1270px) {
   header { column-gap: 18px; }
   header p { font-size: calc(16px * var(--size)); }
+  #options { --cell: 36px; }
 }
-@media (max-width: 1000px) {
-  header { column-gap: 12px; }
-  #options { margin-left: auto; }
-  header p { order: 1; }
-  header p:not(#credit) { flex: 1 0 calc(100% - 220px); }
+/* Two rows: the title and the options, then the description and the credit. */
+@media (max-width: 1100px) {
+  header { display: grid; grid-template-columns: 1fr auto; }
+  #options { grid-area: 1 / 2; justify-self: end; }
+  #credit { grid-area: 2 / 2; }
 }
-@media (max-width: 640px) {
-  header p, header p:not(#credit) { flex-basis: 100%; }
-  #credit { margin-left: 0; }
+@media (max-width: 680px) {
+  header { grid-template-columns: auto 1fr; }
+  header p, #credit { grid-area: auto / 1 / auto / -1; margin: 0; }
 }
 @media (max-width: 860px) {
   :root { --gap: 48px; }
@@ -89,11 +97,13 @@ p a:hover { color: var(--mark); }
 @media (max-width: 560px) {
   article svg { width: 54%; }
   h1 { font-size: 30px; }
-  header p, header p:not(#credit) { flex-basis: 100%; font-size: calc(15px * var(--size)); }
+  #options { --cell: 29px; }
+  #options svg { width: 21px; height: 21px; }
+  header p { font-size: calc(15px * var(--size)); }
   article + article::before { inset: calc(var(--gap) / -2) calc(-1 * var(--gutter)) auto; border-left: 0; border-top: 1px solid var(--line); }
   #triplicate { grid-template-columns: minmax(0, 1fr); }
   h2 { font-size: calc(32px * var(--size)); }
   article p { font-size: calc(18.5px * var(--size)); }
   article .subtitle { font-size: calc(22px * var(--size)); }
 }
-@media (prefers-reduced-motion: reduce) { article circle { transition: none; } }
+@media (prefers-reduced-motion: reduce) { article circle, #tray { transition: none; } }

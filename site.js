@@ -1,10 +1,9 @@
 {
   const SVG = 'http://www.w3.org/2000/svg';
-  const START = 6; // Simple, Complicated, Complex
   const figures = drawFigures();
   const slug = t => t.map(p => p.term.toLowerCase()).join('-');
-  const PAGES = [...TRIPLICATES, ABOUT.parts], LAST = TRIPLICATES.length;   // the last page is About
-  const slugs = [...TRIPLICATES.map(slug), 'about'];
+  const PAGES = [...TRIPLICATES, ABOUT.parts], LAST = TRIPLICATES.length;   // the last page, About, is also the homepage
+  const slugs = [...TRIPLICATES.map(slug), ''], HOME = location.pathname + location.search;
   const make = (tag, cls, text) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -35,7 +34,7 @@
 
   const links = PAGES.map((t, i) => {
     const a = make('a');
-    a.href = '#' + slugs[i];
+    a.href = i === LAST ? './' : '#' + slugs[i];
     (i === LAST ? ['About'] : t.map(p => p.term)).forEach(name => a.append(make('span', '', name)));
     document.getElementById('all').append(a);
     return a;
@@ -63,28 +62,40 @@
     const menu = document.getElementById('all'), item = links[i];   // (kept in view where the menu scrolls)
     menu.scrollTo({ left: item.offsetLeft - (menu.clientWidth - item.offsetWidth) / 2, behavior: motion() });
     document.querySelector('h1 a').textContent = i === LAST ? ABOUT.title : 'Triplicates';
-    document.title = (i === LAST ? 'About' : PAGES[i].map(p => p.term).join(', ')) + ' | Triplicates';
+    document.title = i === LAST ? 'Triplicates' : PAGES[i].map(p => p.term).join(', ') + ' | Triplicates';
   };
 
   const route = () => {
     const i = slugs.indexOf(location.hash.slice(1));
-    show(i < 0 ? START : i);
+    show(i < 0 ? LAST : i);
   };
   // A reader well down the cards (as on a phone) is taken back to the first of the new ones.
-  addEventListener('hashchange', () => {
+  const arrive = () => {
     route();
     const cards = document.getElementById('triplicate'), { top, height } = cards.getBoundingClientRect();
     if (top < -height / 4) cards.scrollIntoView({ behavior: motion() });
-  });
+  };
+  addEventListener('hashchange', arrive);
+  // The homepage has no # of its own, so links to it change the address without loading the page again.
+  const home = () => {
+    if (location.hash) history.pushState(null, '', HOME);
+    arrive();
+  };
+  document.querySelectorAll('a[href="./"]').forEach(a => a.addEventListener('click', e => {
+    if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    home();
+  }));
   addEventListener('keydown', e => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     const n = PAGES.length, i = (current + step + n) % n;
     if (links.includes(document.activeElement)) links[i].focus({ preventScroll: true });
-    location.hash = slugs[i];
+    if (i === LAST) home(); else location.hash = slugs[i];
     show(i); // at once, so that quick presses each count
   });
+  if (location.hash === '#about') history.replaceState(null, '', HOME);   // its old address
   route();
 
   // Side by side, the cards keep the height of the longest entry, so that the list below stays put.
@@ -105,18 +116,48 @@
   };
   level();
   document.fonts.ready.then(level);
-  // Each option is a button that is either on or off; the choice is kept for the next visit.
+  // Each option is on or off, or goes round a list of settings; the choice is kept for the next visit.
   const root = document.documentElement;
-  document.querySelectorAll('#options button').forEach(button => {
-    const { option, on, off } = button.dataset;
-    const mark = () => button.setAttribute('aria-pressed', root.dataset[option] === on);
+  document.querySelectorAll('#options [data-option]').forEach(button => {
+    const { option, on, off, cycle } = button.dataset, all = cycle ? cycle.split(' ') : [on, off];
+    const mark = () => {
+      if (cycle) button.setAttribute('aria-label', 'Band colour: ' + root.dataset[option]);
+      else button.setAttribute('aria-pressed', root.dataset[option] === on);
+    };
     mark();
     button.addEventListener('click', () => {
-      root.dataset[option] = root.dataset[option] === on ? off : on;
+      root.dataset[option] = all[(all.indexOf(root.dataset[option]) + 1) % all.length];
       try { localStorage.setItem('triplicates-' + option, root.dataset[option]); } catch {}
       mark();
       if (option === 'font') { level(); document.fonts.ready.then(level); }
     });
   });
+  // The options tuck themselves away after two seconds, and come back on hover, focus or a tap on the dots.
+  const options = document.getElementById('options'), more = document.getElementById('more');
+  const mouse = matchMedia('(hover: hover)');
+  let timer;
+  const open = on => {
+    clearTimeout(timer);
+    options.classList.toggle('closed', !on);
+    more.setAttribute('aria-expanded', on);
+  };
+  const closeIn = ms => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if ((mouse.matches && options.matches(':hover')) || options.querySelector(':focus-visible')) return;
+      open(false);
+    }, ms);
+  };
+  options.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(true); });
+  options.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeIn(2000); });
+  options.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) open(true); });
+  options.addEventListener('focusout', () => closeIn(2000));
+  options.addEventListener('click', e => {
+    if (mouse.matches) return;
+    const shut = more.contains(e.target) && !options.classList.contains('closed');
+    open(!shut);
+    if (!shut) closeIn(4000);   // a finger needs a little longer
+  });
+  closeIn(2000);
   addEventListener('resize', () => { if (innerWidth !== width) level(); });
 }
