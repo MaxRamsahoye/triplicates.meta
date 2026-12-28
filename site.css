@@ -136,6 +136,10 @@ body.listing #burger .bars, body:not(.listing) #burger .cross { display: none; }
 #loader svg { height: min(42vh, 340px); overflow: visible; animation: appear .3s both; }
 @keyframes appear { from { opacity: 0; } }
 
+/* The number in the corner of each box, which is also its key. */
+#all a, #index a { position: relative; }
+[data-number]::after { content: attr(data-number); content: attr(data-number) / ""; position: absolute; top: 4px; right: 6px; font-size: 14px; font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; opacity: .75; }
+
 /* On a laptop's shorter screen, the drawings give way so that the cards still fit above the menu. */
 @media (min-width: 861px) and (max-height: 1000px) {
   :root { --space: clamp(18px, 2.4vh, 24px); }

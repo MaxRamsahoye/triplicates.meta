@@ -10,7 +10,7 @@ It is a static site with no build step: open `index.html`, or serve the folder f
 - `site.js`, `site.css`: the page itself.
 - `fonts/`: ET Bembo (published as ET Book, MIT License) and Inter Tight (SIL Open Font License).
 
-Each triplicate has its own link, such as `#simple-complicated-complex`. The homepage is the About page; its wording is at the end of `triplicates.js`. The left and right arrow keys move between them all.
+Each triplicate has its own link, such as `#simple-complicated-complex`. The homepage is the About page; its wording is at the end of `triplicates.js`. The left and right arrow keys move between them all. So do the number keys, matching the number in the corner of each menu item (0 for the tenth), and A for About.
 
 The icons at the top right, some of which tuck into the palette after a second, switch the serif font, the dividing lines, the bands, the coloured menu, the accent colour (blue or orange) and the dark theme. The defaults (dark, no lines, a band behind the menu only, a coloured menu, blue, serif) are set on the `<html>` tag in `index.html`. Each also has a letter: F (font), L (lines), B (bands), M (coloured menu), C (accent colour) and T (theme).
 

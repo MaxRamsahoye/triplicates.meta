@@ -72,6 +72,12 @@
     return [at(0), at(1), k === 2 || k === 3 || k === 8 || k === 9];
   });
   const max = card('https://maxramsahoye.github.io/max/', [letter], ['Max Ramsahoye']);
+  // Each item's number, in the corner of its box, is also its key: 1 to 9, 0 for the tenth, and A for About.
+  const keys = PAGES.map((_, i) => i === LAST ? 'A' : String((i + 1) % 10));
+  [links, entries].forEach(list => list.forEach((a, i) => {
+    a.dataset.number = i === LAST ? 'A' : i + 1;
+    a.setAttribute('aria-keyshortcuts', keys[i]);
+  }));
   document.getElementById('index').append(entries[LAST], max, make('hr'), ...entries.slice(0, LAST));   // About and Max first, above a line
 
   const write = (panel, entry) => {
@@ -132,6 +138,11 @@
     const cards = document.getElementById('triplicate'), { top, height } = cards.getBoundingClientRect();
     if (top < -height / 4) cards.scrollIntoView({ behavior: motion() });
   };
+  addEventListener('keydown', e => {
+    const i = keys.indexOf(e.key.toUpperCase());
+    if (i < 0 || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (i === LAST) home(); else location.hash = slugs[i];
+  });
   addEventListener('hashchange', arrive);
   // The homepage has no # of its own, so links to it change the address without loading the page again.
   const home = () => {
